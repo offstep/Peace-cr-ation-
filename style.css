@@ -30,3 +30,6 @@ footer{position:relative;overflow:hidden}footer:after{content:"PEACE";position:a
 .reveal{opacity:0;transform:translateY(28px) rotateX(5deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0) rotateX(0)}
 @media(max-width:760px){.hero-image{transform:none!important}.product{transform:none!important}.custom-art:hover .fabric,.custom-art:hover .fabric.second{transform:none}.reveal{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Final deployment trigger */
+html{scroll-padding-top:90px}
