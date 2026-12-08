@@ -11,22 +11,24 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Extract original React project
-        run: unzip -q peace-creation.zip -d .
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          cp index.html style.css script.js _site/
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
         with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: peace-creation/package.json
-      - name: Install dependencies and build
-        working-directory: peace-creation
-        run: npm install && npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: peace-creation/dist
-      - uses: actions/deploy-pages@v4
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
