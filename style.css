@@ -33,3 +33,15 @@ footer{position:relative;overflow:hidden}footer:after{content:"PEACE";position:a
 
 /* Final deployment trigger */
 html{scroll-padding-top:90px}
+
+/* Newsletter */
+.newsletter{padding:76px max(7vw,24px);background:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.newsletter-copy h2{font:500 clamp(32px,4vw,46px)/1.15 'Playfair Display',serif;margin:12px 0}
+.newsletter-copy>p:last-child{font-size:12px;line-height:1.9;color:var(--muted);max-width:440px}
+.newsletter-form label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
+.newsletter-field{display:flex;border-bottom:1px solid #bca9a0;gap:10px}
+.newsletter-field input{min-width:0;flex:1;border:0;background:transparent;padding:15px 2px;font:13px 'DM Sans';outline:none;color:var(--ink)}
+.newsletter-field button{border:0;background:var(--wine);color:#fffaf5;padding:0 20px;font:10px 'DM Sans';letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.newsletter-form>small{display:block;color:var(--muted);font-size:9px;line-height:1.6;margin-top:12px}
+.newsletter-feedback{font-size:11px;color:var(--wine);min-height:16px}
+@media(max-width:760px){.newsletter{grid-template-columns:1fr;gap:24px;padding:60px 7vw}.newsletter-field button{padding:0 12px}}
