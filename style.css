@@ -84,3 +84,5 @@ html{scroll-padding-top:90px}
 .editorial-card:hover,.steps-grid article:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 28px 55px rgba(70,43,49,.16)}
 @media(max-width:760px){.editorial-grid{grid-template-columns:1fr;gap:14px}.editorial-card{min-height:280px}.craft-section{grid-template-columns:1fr;padding:65px 7vw;gap:20px}.craft-visual{height:280px}.steps-grid{grid-template-columns:1fr;gap:14px}.steps-grid article{padding:22px}.faq-section{grid-template-columns:1fr;padding:65px 7vw;gap:28px}.faq-list summary{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.editorial-card,.steps-grid article{transition:none}}
+
+.product-detail-link{display:block;text-align:center;margin-top:9px;padding:10px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}.product-detail-link:hover{background:var(--wine);color:white}
