@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Peace Creation
 on:
   push:
     branches: [main]
@@ -15,8 +15,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract original React project
+        run: unzip -q peace-creation.zip -d .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: peace-creation/package.json
+      - name: Install dependencies and build
+        working-directory: peace-creation
+        run: npm install && npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: peace-creation/dist
       - uses: actions/deploy-pages@v4
