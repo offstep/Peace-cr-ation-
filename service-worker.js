@@ -26,7 +26,7 @@ self.addEventListener('fetch',event=>{
  const request=event.request;
  const url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==self.location.origin)return;
- if(request.mode==='navigate'||/\\.(css|js|svg|webmanifest)$/.test(url.pathname)){
+ if(request.mode==='navigate'||/\.(css|js|svg|webmanifest)$/.test(url.pathname)){
   event.respondWith((async()=>{
    try{
     const response=await fetch(request,{cache:'no-store'});
