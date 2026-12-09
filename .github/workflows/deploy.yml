@@ -29,8 +29,10 @@ jobs:
           set -euo pipefail
           required_files=(
             index.html style.css script.js product.html product-page.css product-page.js
-            storefront-v2.html storefront-v2.css storefront-v2.js admin.html admin.css admin.js
-            catalogue.html catalogue.css catalogue.js panier.html panier.js checkout.html checkout.css checkout.js merci.html merci.js sur-mesure.html sur-mesure.css sur-mesure.js
+            storefront-v2.html storefront-v2.css storefront-v2.js
+            storefront-v3.html storefront-v3.css storefront-v3.js
+            admin.html admin.css admin.js catalogue.html catalogue.css catalogue.js
+            panier.html panier.js checkout.html checkout.css checkout.js merci.html merci.js sur-mesure.html sur-mesure.css sur-mesure.js
             login.html account.css account.js compte.html account-space.js
           )
           for file in "${required_files[@]}"; do
@@ -45,6 +47,7 @@ jobs:
           node --check script.js
           node --check product-page.js
           node --check storefront-v2.js
+          node --check storefront-v3.js
           node --check admin.js
           node --check catalogue.js
           node --check panier.js
@@ -69,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html style.css script.js product.html product-page.css product-page.js storefront-v2.html storefront-v2.css storefront-v2.js admin.html admin.css admin.js catalogue.html catalogue.css catalogue.js panier.html panier.js checkout.html checkout.css checkout.js merci.html merci.js sur-mesure.html sur-mesure.css sur-mesure.js login.html account.css account.js compte.html account-space.js _site/
+          cp index.html style.css script.js product.html product-page.css product-page.js storefront-v2.html storefront-v2.css storefront-v2.js storefront-v3.html storefront-v3.css storefront-v3.js admin.html admin.css admin.js catalogue.html catalogue.css catalogue.js panier.html panier.js checkout.html checkout.css checkout.js merci.html merci.js sur-mesure.html sur-mesure.css sur-mesure.js login.html account.css account.js compte.html account-space.js _site/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
