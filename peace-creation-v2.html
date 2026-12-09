@@ -1,0 +1,149 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peace Creation | Nouveau design</title>
+<meta name="claude:search" content="Nouvelle version éditoriale d’une boutique de mode féminine et couture sur mesure au Bénin. Boutique, panier, lookbook et demande de couture par WhatsApp. Style crème, rose poudré et bordeaux, grandes typographies.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F6EEE4;--tx:#2B2426;--ro:#E8C4C0;--bo:#5E1A2D;--on:#F6EEE4;--li:#DCCDBD}
+:root{color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(2.8rem,11vw,6.5rem);font-style:italic}h2{font-size:clamp(1.8rem,5vw,2.8rem)}h3{font-size:1.4rem}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--li);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:12px 20px}
+.logo{font-size:1.7rem;color:var(--bo);text-align:center;grid-column:2}
+header nav{display:flex;gap:16px;grid-column:1;grid-row:1;font-size:.95rem}
+header>a:last-child{grid-column:3;justify-self:end}
+@media(max-width:600px){header{grid-template-columns:1fr 1fr}.logo{grid-column:1;text-align:left}header>a:last-child{grid-column:2}header nav{grid-column:1/-1;grid-row:2}}
+main,footer{max-width:1100px;margin:auto;padding:28px 20px}
+section{margin:56px 0}
+.hero{display:grid;gap:32px;align-items:center}@media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr}}
+.col{position:relative;height:340px}.col .p{position:absolute;width:56%}
+.col .p:nth-child(1){left:0;top:0;height:78%}.col .p:nth-child(2){right:0;top:22%;height:78%}
+.p{background:var(--c,var(--ro));display:flex;align-items:flex-end;padding:10px;border-radius:2px;aspect-ratio:4/5}
+.p span{background:var(--bg);color:var(--tx);font-size:.78rem;padding:2px 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:28px 16px}
+.g a:nth-child(3n+2){margin-top:28px}
+.g .p{margin-bottom:8px}.g small{display:block;color:var(--bo)}
+.btn,button{font:inherit;display:inline-block;border:1px solid var(--bo);border-radius:2px;padding:9px 20px;background:none;color:var(--bo);cursor:pointer;margin:0 8px 8px 0}
+.on{background:var(--bo);color:var(--on)}
+input,textarea{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--tx);width:100%;padding:10px 0;margin-bottom:12px;outline:0}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--bo);outline-offset:3px}
+.band{background:var(--bo);color:var(--on);padding:44px 24px;margin:56px -20px}
+.band .btn{border-color:var(--on);color:var(--on)}
+.lk{display:grid;gap:14px;grid-template-columns:repeat(6,1fr)}.lk .p{aspect-ratio:auto;min-height:200px}
+.lk .p:nth-child(1){grid-column:span 4;min-height:360px}.lk .p:nth-child(2){grid-column:span 2}
+.lk .p:nth-child(3){grid-column:span 2}.lk .p:nth-child(4){grid-column:span 4;min-height:260px}
+@media(max-width:600px){.lk .p{grid-column:span 6!important}}
+.l{border-bottom:1px solid var(--li);padding:14px 0}
+footer{border-top:1px solid var(--li);font-size:.9rem}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px 24px}
+.ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:var(--bo);margin-bottom:18px;background:linear-gradient(145deg,#F6DAD6,#D9979C);box-shadow:2px 2px 0 #B87078,4px 4px 0 #9C5560,7px 7px 0 #7E3A48,12px 16px 20px rgba(94,26,45,.28);transform:perspective(400px) rotateX(14deg) rotateY(-16deg);transition:transform .4s}
+.sv>div:hover .ic{transform:perspective(400px) rotateX(0) rotateY(0) translateY(-4px)}
+.st b{font:italic 500 3rem "Cormorant Garamond",Georgia,serif;color:var(--bo);display:block;line-height:1}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 14px}
+.strip .p{flex:0 0 min(78vw,340px);aspect-ratio:3/2;scroll-snap-align:start}
+.strip.t .p{flex-basis:190px;aspect-ratio:2/3;border-radius:95px 95px 2px 2px}
+.pano{aspect-ratio:21/9;min-height:230px;margin:0 -20px;align-items:center;justify-content:center;text-align:center;border-radius:0;padding:24px}
+details{border-bottom:1px solid var(--li);padding:14px 0}summary{cursor:pointer;font-weight:500}
+.nl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:560px}.nl input{flex:1 1 220px;margin:0}
+.pano h2{margin:0 0 .3em}
+.ban{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;aspect-ratio:auto;min-height:460px;padding:40px 24px;border-radius:0;margin:-28px -20px 0;position:relative;background:radial-gradient(circle at 80% 30%,#F6DAD6,transparent 55%),var(--c)}
+.ban>div{max-width:560px}.ban span{position:absolute;left:16px;bottom:12px}
+.g3d{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;perspective:1000px;padding:30px 20px 46px;margin:0 -20px}
+.g3d .p{flex:0 0 min(62vw,240px);aspect-ratio:3/4;scroll-snap-align:center;border-radius:4px;transform:rotateY(-18deg);box-shadow:-5px 5px 0 rgba(94,26,45,.3),-10px 10px 0 rgba(94,26,45,.16),-18px 26px 30px rgba(94,26,45,.25);transition:transform .4s}
+.g3d .p:hover{transform:rotateY(0) translateY(-8px)}
+.g a .p{border-radius:4px;transform:perspective(700px) rotateY(-10deg) rotateX(3deg);box-shadow:5px 5px 0 rgba(94,26,45,.3),9px 9px 0 rgba(94,26,45,.16),14px 20px 24px rgba(94,26,45,.22);transition:transform .4s}
+.g a:hover .p{transform:perspective(700px) translateY(-8px)}
+header{grid-template-columns:1fr auto 1fr;min-height:64px}
+.logo{grid-column:2;text-align:center}
+header nav{display:flex;gap:16px;grid-column:1;grid-row:1;font-size:.95rem}
+.ac{display:flex;gap:6px;justify-self:end;align-items:center;grid-column:3}
+.ib{border:0;margin:0;padding:6px;background:none;display:inline-flex;position:relative;color:var(--tx);cursor:pointer}
+.ib b{position:absolute;top:-2px;right:-4px;font:500 .7rem/1 "DM Sans",sans-serif;background:var(--bo);color:var(--on);border-radius:99px;padding:3px 5px}
+#bg{display:none;grid-column:1}
+body.home header{margin-bottom:-64px}
+body.ov header{background:transparent;border-bottom-color:transparent}
+body.ov::before{background:transparent}
+#sb{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--li);padding:8px 20px}
+#sb input{margin:0}
+.ban{padding-top:110px}
+@media(max-width:700px){#bg{display:inline-flex}header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--li);padding:8px 20px}header.open nav{display:flex}header nav a{padding:12px 0;border-bottom:1px solid var(--li)}}
+@media(prefers-reduced-motion:no-preference){main{animation:in .5s ease}@keyframes in{from{opacity:0}}}
+</style></head><body>
+<header id="hd"><button class="ib" id="bg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="nv"><a href="#boutique">Boutique</a><a href="#sur-mesure">Sur mesure</a><a href="#lookbook">Lookbook</a></nav>
+<a class="logo" href="#accueil">Peace Creation</a><div class="ac"><button class="ib" id="sr" aria-label="Rechercher"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><a class="ib" href="#panier" aria-label="Panier"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><b id="n">0</b></a></div><form id="sb" hidden><input id="si" placeholder="Rechercher un vêtement" aria-label="Rechercher"></form></header>
+<main id="m"></main>
+<footer>Version de démonstration : photos, produits, prix et numéro WhatsApp provisoires. <a href="#contact"><u>Contact</u></a></footer>
+<script>
+const C=['#E8C4C0','#5E1A2D','#D9BFA0','#C98A8F','#EBD3C6','#8C3B4E'];
+let P=[['amina','Robe Amina','Robes',28000],['sena','Ensemble Séna','Ensembles',35000],['afi','Jupe Afi','Jupes',15000],['nadia','Robe Nadia','Robes',32000],['ife','Blouse Ifè','Hauts',12000],['mia','Ensemble Mia','Ensembles',40000]].map(([id,nom,cat,prix],i)=>({id,nom,cat,prix,c:C[i]}));
+const $=s=>document.querySelector(s),m=$('#m');
+/* ===== CONNEXION BACKEND =====
+   1) Renseignez API.base (ex. 'https://api.monsite.com'). Laissé vide = mode démonstration (données locales).
+   2) Votre serveur doit autoriser ce site (CORS) et accepter/renvoyer du JSON :
+      GET  /products          -> [{id, nom, cat, prix}]
+      POST /orders            <- {lignes:[{id, t, q}], total}
+      POST /custom-requests   <- {Nom, WhatsApp, Tenue, Projet, Mensurations}
+      POST /newsletter        <- {email}
+   Adaptez les chemins ci-dessous si besoin. */
+const API={base:'',produits:'/products',commandes:'/orders',couture:'/custom-requests',newsletter:'/newsletter'};
+async function call(path,opt){if(!API.base)return null;try{const r=await fetch(API.base+path,{headers:{'Content-Type':'application/json'},...opt});if(!r.ok)throw 0;return await r.json()}catch{return null}}
+let lastForm={};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-api]');if(!a)return;const k=a.dataset.api;call(API[k],{method:'POST',body:JSON.stringify(k=='commandes'?{lignes:cart,total:cart.reduce((s,l)=>s+l.q*(P.find(p=>p.id==l.id)||{prix:0}).prix,0)}:lastForm)})});
+const f=n=>n.toLocaleString('fr-FR')+' FCFA';
+const wa=t=>'https://wa.me/2290100000000?text='+encodeURIComponent(t);
+const ph=(t,c='')=>`<div class="p" style="${c?'--c:'+c:''}"><span>Photo à venir : ${t}</span></div>`;
+const grid=l=>`<div class="g">${l.map(p=>`<a href="#produit-${p.id}">${ph(p.nom,p.c)}<h3>${p.nom}</h3><small>${p.cat}</small>${f(p.prix)}</a>`).join('')}</div>`;
+let cart=[];try{const v=JSON.parse(localStorage.getItem('panier2'));if(Array.isArray(v))cart=v}catch{}
+function save(){try{localStorage.setItem('panier2',JSON.stringify(cart))}catch{}$('#n').textContent=cart.reduce((s,l)=>s+l.q,0)}
+const ic=d=>`<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="30" height="30">${d}</svg></div>`;
+const I={ciseaux:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',regle:'<path d="M21.3 15.3 8.7 2.7a1 1 0 0 0-1.4 0L2.7 7.3a1 1 0 0 0 0 1.4l12.6 12.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4zM7.5 10.5l2 2M10.5 7.5l2 2M13.5 4.5l2 2"/>',sac:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>',coeur:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'};
+const sv=(k,t,d)=>`<div>${ic(I[k])}<h3>${t}</h3><p>${d}</p></div>`;
+const pages={
+accueil(){m.innerHTML=`<section class="p ban" style="--c:#E8C4C0"><div><h1>Peace Creation</h1><h2>Des tenues pensées pour vous, coupées à votre mesure.</h2><p>Prêt-à-porter féminin et couture au Bénin.</p><a class="btn on" href="#boutique">Découvrir la collection</a><a class="btn" href="#sur-mesure">Couture sur mesure</a></div><span>Photo de bannière à venir</span></section>
+<section><h2>Galerie</h2><div class="g3d">${ph('atelier','#EBD3C6')}${ph('tissus','#D9BFA0')}${ph('détail de couture','#C98A8F')}${ph('essayage','#E8C4C0')}${ph('accessoires','#8C3B4E')}</div></section>
+<section><h2>Nouveautés</h2>${grid(P.slice(0,3))}</section><section><h2>Créations populaires</h2>${grid(P.slice(3))}</section>
+<section class="band"><h2>Une idée de tenue ? Nous la taillons pour vous.</h2><p>Cérémonie, pagne ou quotidien : décrivez votre projet, nous répondons sur WhatsApp.</p><a class="btn" href="#sur-mesure">Demander une création</a></section>
+<section><h2>Nos services</h2><div class="sv">${sv('ciseaux','Couture sur mesure','Une tenue dessinée et coupée pour vous.')}${sv('regle','Prise de mesures','Des mensurations précises pour un tombé parfait.')}${sv('sac','Prêt-à-porter','Des pièces prêtes à porter, en tailles S à XL.')}${sv('coeur','Finitions soignées','Chaque couture est reprise avec attention.')}</div></section>
+
+<section class="band"><h2>Comment créer votre tenue</h2><div class="sv st"><div><b>1</b><p>Vous décrivez votre idée.</p></div><div><b>2</b><p>Nous choisissons modèle, tissu et mesures.</p></div><div><b>3</b><p>Nous confectionnons votre tenue.</p></div><div><b>4</b><p>Vous la récupérez, prête à porter.</p></div></div></section>
+<section><div class="p pano" style="--c:#E8C4C0"><div><h2>La saison des cérémonies</h2><p>Bannière panoramique : photo à venir.</p><a class="btn on" href="#lookbook">Voir le lookbook</a></div></div></section>
+<section><h2>Silhouettes</h2><div class="strip t">${ph('look 1','#5E1A2D')}${ph('look 2','#E8C4C0')}${ph('look 3','#D9BFA0')}${ph('look 4','#C98A8F')}${ph('look 5','#EBD3C6')}${ph('look 6','#8C3B4E')}</div></section>
+<section><h2>Par catégorie</h2><div class="strip">${['Robes','Ensembles','Jupes','Hauts'].map((c,i)=>`<a href="#boutique" class="p" style="--c:${C[i]};flex-basis:190px;aspect-ratio:1"><span>${c}</span></a>`).join('')}</div></section>
+<section><h2>Pourquoi Peace Creation</h2><div class="sv"><div>${ic('<path d="M5 12l5 5L20 7"/>')}<h3>Coupes soignées</h3><p>Des pièces pensées pour bien tomber.</p></div><div>${ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')}<h3>Commande par WhatsApp</h3><p>Un échange direct, simple et rapide.</p></div><div>${ic('<rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>')}<h3>Livraison</h3><p>Conditions à compléter par la boutique.</p></div></div></section>
+<section><h2>Questions fréquentes</h2><details><summary>Comment passer commande ?</summary><p>Ajoutez vos articles au panier, puis envoyez la commande sur WhatsApp.</p></details><details><summary>Comment fonctionne la couture sur mesure ?</summary><p>Remplissez le formulaire, nous vous répondons sur WhatsApp.</p></details><details><summary>Livraison et délais ?</summary><p>À compléter par la boutique.</p></details></section>
+<section class="band"><h2>Restez informée des nouveautés</h2><form class="nl" onsubmit="event.preventDefault();call(API.newsletter,{method:'POST',body:JSON.stringify({email:this.email.value})});this.innerHTML='Merci, votre adresse est enregistrée.'"><input required type="email" name="email" placeholder="Votre e-mail" style="border-color:var(--on);color:var(--on)"><button class="btn">Je m’inscris</button></form></section>`},
+boutique(){let c='Tout';m.innerHTML=`<h1>Boutique</h1><input id="q" placeholder="Rechercher un vêtement"><div id="c"></div><div id="r"></div>`;
+$('#q').value=pre;pre='';const draw=()=>{$('#c').innerHTML=['Tout','Robes','Ensembles','Jupes','Hauts'].map(x=>`<button class="${x==c?'on':''}">${x}</button>`).join('');
+const l=P.filter(p=>(c=='Tout'||p.cat==c)&&p.nom.toLowerCase().includes($('#q').value.trim().toLowerCase()));
+$('#r').innerHTML=l.length?grid(l):'<p>Aucun article trouvé. Essayez « Tout » ou un autre nom.</p>'};
+$('#q').oninput=draw;$('#c').onclick=e=>{if(e.target.tagName=='BUTTON'){c=e.target.textContent;draw()}};draw()},
+produit(id){const p=P.find(x=>x.id==id);if(!p)return pages.boutique();let t='',q=1;
+m.innerHTML=`<div style="display:grid;gap:32px;max-width:800px"><div>${ph(p.nom,p.c)}</div><div><h1 style="font-size:3rem">${p.nom}</h1><h2>${f(p.prix)}</h2><p>Description à remplacer par celle de la vraie pièce.</p><div id="t">${['S','M','L','XL'].map(x=>`<button>${x}</button>`).join('')}</div><p><button id="d" aria-label="Diminuer">−</button><span id="q">1</span> <button id="i" aria-label="Augmenter">+</button></p><button class="on" id="add">Ajouter au panier</button><p id="msg" role="status"></p></div></div>`;
+$('#t').onclick=e=>{if(e.target.tagName!='BUTTON')return;t=e.target.textContent;for(const b of $('#t').children)b.className=b==e.target?'on':''};
+$('#d').onclick=()=>$('#q').textContent=q=Math.max(1,q-1);$('#i').onclick=()=>$('#q').textContent=++q;
+$('#add').onclick=()=>{if(!t)return $('#msg').textContent='Choisissez une taille.';const l=cart.find(x=>x.id==id&&x.t==t);l?l.q+=q:cart.push({id,t,q});save();$('#msg').innerHTML='Ajouté au panier. <a href="#panier"><u>Voir le panier</u></a>'}},
+panier(){const items=cart.map(l=>({l,p:P.find(p=>p.id==l.id)})).filter(x=>x.p),tot=items.reduce((s,{l,p})=>s+l.q*p.prix,0);
+if(!items.length)return m.innerHTML='<h1>Votre panier</h1><p>Votre panier est vide.</p><a class="btn on" href="#boutique">Découvrir la collection</a>';
+const txt='Bonjour, je souhaite commander :\n'+items.map(({l,p})=>`- ${l.q} x ${p.nom} (taille ${l.t})`).join('\n')+'\nTotal : '+f(tot);
+m.innerHTML=`<h1>Votre panier</h1>${items.map(({l,p},i)=>`<div class="l"><h3>${p.nom}, taille ${l.t}</h3><p>${l.q} × ${f(p.prix)}</p><button data-i="${i}" data-d="-1" aria-label="Diminuer">−</button><button data-i="${i}" data-d="1" aria-label="Augmenter">+</button><button data-i="${i}" data-d="0">Supprimer</button></div>`).join('')}<h2>Total : ${f(tot)}</h2><a class="btn on" target="_blank" rel="noopener" href="${wa(txt)}" data-api="commandes">Commander sur WhatsApp</a>`;
+m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const l=items[b.dataset.i].l,d=+b.dataset.d;d?l.q=Math.max(1,l.q+d):cart.splice(cart.indexOf(l),1);save();pages.panier()})},
+'sur-mesure'(){m.innerHTML=`<h1>Couture sur mesure</h1><div class="lk" style="margin-bottom:32px">${ph('inspiration cérémonie','#C98A8F')}${ph('inspiration pagne','#D9BFA0')}</div><form id="fm" style="max-width:520px"><input required name="Nom" placeholder="Nom"><input required name="WhatsApp" type="tel" placeholder="Numéro WhatsApp"><input required name="Tenue" placeholder="Type de tenue"><textarea required name="Projet" placeholder="Description du projet"></textarea><textarea name="Mensurations" placeholder="Mensurations (facultatif)"></textarea><p>Votre image d’inspiration se joint directement dans WhatsApp.</p><button class="on">Préparer ma demande</button></form><div id="out"></div>`;
+$('#fm').onsubmit=e=>{e.preventDefault();const t=[...new FormData(e.target)].map(([k,v])=>k+' : '+(v||'-')).join('\n');lastForm=Object.fromEntries(new FormData(e.target));$('#out').innerHTML=`<a class="btn on" target="_blank" rel="noopener" href="${wa('Demande sur mesure\n'+t)}" data-api="couture">Envoyer sur WhatsApp</a>`}},
+lookbook(){m.innerHTML=`<h1>Lookbook</h1><p>Quelques silhouettes de la saison, à remplacer par vos photos.</p><div class="lk">${ph('look 1','#5E1A2D')}${ph('look 2')}${ph('look 3','#D9BFA0')}${ph('look 4','#C98A8F')}</div>`},
+contact(){m.innerHTML=`<h1>Contact</h1><p>Peace Creation est une boutique béninoise de mode féminine et de couture, attachée aux coupes élégantes.</p><a class="btn on" target="_blank" rel="noopener" href="${wa('Bonjour Peace Creation')}">Nous écrire sur WhatsApp</a>`}
+};
+function route(){const h=location.hash.slice(1);h.startsWith('produit-')?pages.produit(h.slice(8)):(Object.hasOwn(pages,h)&&h!='produit'?pages[h]:pages.accueil)();scrollTo(0,0)}
+let pre='';const hd=$('#hd');
+function ov(){const h=location.hash.slice(1);document.body.classList.toggle('ov',(h===''||h==='accueil')&&scrollY<40)}
+function sync(){const h=location.hash.slice(1);document.body.classList.toggle('home',h===''||h==='accueil');hd.classList.remove('open');$('#bg').setAttribute('aria-expanded','false');$('#sb').hidden=true;ov()}
+addEventListener('scroll',ov,{passive:true});
+$('#bg').onclick=()=>{const o=hd.classList.toggle('open');$('#bg').setAttribute('aria-expanded',o)};
+$('#sr').onclick=()=>{const s=$('#sb');s.hidden=!s.hidden;if(!s.hidden)$('#si').focus()};
+$('#sb').onsubmit=e=>{e.preventDefault();pre=$('#si').value;$('#si').value='';$('#sb').hidden=true;if(location.hash==='#boutique')route();else location.hash='boutique'};
+addEventListener('hashchange',()=>{route();sync()});save();route();sync();
+call(API.produits).then(r=>{if(Array.isArray(r)&&r.length){P=r.map((p,i)=>({id:String(p.id),nom:p.nom,cat:p.cat,prix:+p.prix,c:C[i%6]}));route()}});
+</script></body></html>
