@@ -86,3 +86,6 @@ html{scroll-padding-top:90px}
 @media(prefers-reduced-motion:reduce){.editorial-card,.steps-grid article{transition:none}}
 
 .product-detail-link{display:block;text-align:center;margin-top:9px;padding:10px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}.product-detail-link:hover{background:var(--wine);color:white}
+
+/* Harmonisation des liens et flèches : palette Peace Creation, jamais de bleu navigateur. */
+a { color: var(--wine, inherit); }
