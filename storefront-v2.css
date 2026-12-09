@@ -456,3 +456,47 @@ header.site-header nav a,header.site-header nav button{display:flex!important;pa
  header.site-header .actions #cart-open b{position:absolute!important;transform:translate(13px,-13px)!important;min-width:16px!important;height:16px!important}
  header.site-header nav{left:0!important;right:0!important;top:100%!important;min-width:0!important}
 }
+
+/* V12 — enrichissement visuel de la page d’accueil, sans changer ses sections. */
+.hero{min-height:620px;padding-top:58px;padding-bottom:65px}
+.hero-art{height:470px;max-width:510px}
+.hero-photo-wrap{position:absolute;inset:3% 9% 5% 12%;overflow:hidden;background:#d8c6b8;box-shadow:0 28px 60px #43232e20;transform:rotate(-3deg);border:9px solid #fffaf4}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.hero-photo-wrap:hover .hero-photo{transform:scale(1.055);filter:saturate(1.06)}
+.photo-index{position:absolute;left:14px;bottom:13px;padding:8px 10px;background:#fffaf0e8;color:var(--wine);font-size:8px;letter-spacing:.18em}
+.hero-art .orbit{right:0;top:1%;width:410px;height:410px}
+.hero-art .stamp{z-index:2;right:-1%;bottom:4%;box-shadow:0 5px 20px #43232e12}
+.custom-feature{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:6%;min-height:390px}
+.custom-feature-copy{position:relative;z-index:1}
+.custom-feature-mark{position:relative;width:min(100%,350px);height:300px;justify-self:end;overflow:hidden;border:8px solid #ffffff12;box-shadow:0 25px 60px #170c102b;transform:rotate(2deg)}
+.custom-feature-mark img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;transition:transform .7s}
+.custom-feature-mark:hover img{transform:scale(1.06)}
+.custom-feature-mark span{position:absolute;right:16px;top:7px;font:italic 66px var(--serif);color:#fff9}
+.custom-feature-mark small{position:absolute;bottom:14px;left:14px;padding:8px 10px;background:#43232edb;color:#fff8f0;font-size:7px;letter-spacing:.17em}
+.editorial-art{overflow:hidden}
+.editorial-art>img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .8s}
+.editorial-art:hover>img{transform:scale(1.045)}
+.editorial-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#28171c35,transparent 42%);pointer-events:none}
+.editorial-art b,.editorial-art small{z-index:1}
+.stories article{position:relative;min-height:185px;overflow:hidden;padding-top:30px}
+.stories article:after{content:"";display:block;width:100%;height:100px;margin-top:16px;background-size:cover;background-position:center 35%;filter:saturate(.8);transition:transform .6s}
+.stories article:hover:after{transform:scale(1.035)}
+.stories article:nth-child(1):after{background-image:url("https://cdn.marblism.com/W3MZFNNXZrg.webp")}
+.stories article:nth-child(2):after{background-image:url("https://merrachi.com/cdn/shop/files/FW25-Look3.jpg?v=1757580431&width=700")}
+.stories article:nth-child(3):after{background-image:url("https://wannifuga.com/cdn/shop/collections/IMG-20230419-WA0020.jpg?v=1681923132")}
+.reveal-ready .hero>div,.reveal-ready .custom-feature-copy,.reveal-ready .custom-feature-mark,.reveal-ready .shop,.reveal-ready .editorial>div,.reveal-ready .journal,.reveal-ready .newsletter{transition:opacity .65s ease,transform .65s ease}
+.reveal-ready .reveal-item{opacity:0;transform:translateY(22px)}
+.reveal-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+ .hero{padding-top:38px;padding-bottom:42px;min-height:0}
+ .hero-art{height:355px;width:92%;margin-top:5px}
+ .hero-photo-wrap{inset:2% 11% 4% 10%;border-width:6px}
+ .hero-art .orbit{width:300px;height:300px}
+ .custom-feature{grid-template-columns:1fr;gap:28px}
+ .custom-feature-mark{justify-self:center;width:78%;height:265px}
+ .editorial-art{height:360px}
+ .stories article{padding:22px 14px 20px 0;min-height:0}
+ .stories article+article{padding-left:14px}
+ .stories article:after{height:85px}
+}
+@media(prefers-reduced-motion:reduce){.hero-photo,.custom-feature-mark img,.editorial-art>img,.stories article:after{transition:none}}
