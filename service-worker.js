@@ -1,11 +1,11 @@
-const CACHE_NAME='peace-creation-v19';
+const CACHE_NAME='peace-creation-v20';
 const CORE_ASSETS=[
  './',
  './index.html',
- './storefront-v2.html?v=19',
- './storefront-v2.css?v=19',
- './storefront-v2.js?v=19',
- './manifest.webmanifest?v=19',
+ './storefront-v4.html',
+ './storefront-v4.css?v=2',
+ './storefront-v4.js?v=2',
+ './manifest.webmanifest',
  './icons/peace-icon.svg'
 ];
 self.addEventListener('install',event=>{
@@ -36,7 +36,9 @@ self.addEventListener('fetch',event=>{
     }
     return response;
    }catch(error){
-    return (await caches.match(request))||(request.mode==='navigate'?(await caches.match('./storefront-v2.html?v=19')):Response.error())||Response.error();
+    return (await caches.match(request))
+      ||(request.mode==='navigate'?(await caches.match('./index.html')):null)
+      ||Response.error();
    }
   })());
  }
