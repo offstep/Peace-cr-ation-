@@ -405,3 +405,7 @@ header nav a:hover,header nav a:focus-visible{
 }
 @media(max-width:360px){.site-header .header-logo{font-size:30px}.site-header .header-logo small{font-size:4.5px}}
 @media(prefers-reduced-motion:reduce){.site-header #menu span{transition:none}}
+
+.visual .product-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.visual:has(.product-thumb):before{display:none}
+#view-product{display:inline-flex;align-items:center;justify-content:center;text-align:center}
