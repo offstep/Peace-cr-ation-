@@ -2,3 +2,6 @@
 
 /* Harmonisation des liens et flèches : palette Peace Creation, jamais de bleu navigateur. */
 a { color: var(--wine, inherit); }
+
+.catalog-visual .catalog-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.catalog-visual:has(.catalog-photo):before{display:none}
