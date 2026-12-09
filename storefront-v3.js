@@ -52,3 +52,57 @@
     images.forEach(image => observer.observe(image));
   }
 })();
+
+
+/* Sélection dynamique : uniquement les produits publiés avec une photo. */
+(()=>{
+ const root=document.getElementById('featured-grid');
+ if(!root||!window.supabase)return;
+ const SUPABASE_URL='https://dwipknpnoiwpgpcvdkis.supabase.co';
+ const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdWIiLCJyZWYiOiJkd2lwa25wbm9pd3BncGN2ZGtpcyIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2NzczMDc1LCJleHAiOjIxMTIzNDkwNzd9.envoDI3KDZ0NHJrcy3FH0JNPce2bQXbAcLaCDs0x2u0';
+ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const status=document.getElementById('featured-status');
+ const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}};
+ const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+ const money=value=>new Intl.NumberFormat('fr-FR').format(Number(value)||0)+' FCFA';
+ const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const toggle=(key,id,max)=>{
+   const list=read(key),exists=list.some(x=>String(x)===String(id));
+   if(exists){write(key,list.filter(x=>String(x)!==String(id)));return false}
+   if(max&&list.length>=max){if(status)status.textContent='Vous pouvez comparer 3 pièces maximum.';return false}
+   list.push(id);write(key,list);return true;
+ };
+ const render=products=>{
+   if(!products.length){root.innerHTML='<p class="featured-empty">La sélection de l’atelier sera bientôt disponible. <a href="catalogue.html">Voir le catalogue ↗</a></p>';return}
+   root.innerHTML=products.map(p=>{
+     const id=safe(p.id),name=safe(p.name),image=safe(p.image_url),fav=read('peace-favs').some(x=>String(x)===String(p.id)),cmp=read('peace-compare').some(x=>String(x)===String(p.id));
+     return '<article class="featured-card">'+
+       '<button class="featured-fav" type="button" data-fav="'+id+'" aria-label="'+(fav?'Retirer des favoris':'Ajouter aux favoris')+'" aria-pressed="'+fav+'">'+(fav?'♥':'♡')+'</button>'+
+       '<button class="featured-compare" type="button" data-compare="'+id+'" aria-label="'+(cmp?'Retirer de la comparaison':'Comparer')+'" aria-pressed="'+cmp+'" title="Comparer (3 pièces maximum)">⇄</button>'+
+       '<a class="featured-card-link" href="product.html?id='+encodeURIComponent(p.id)+'">'+
+       '<div class="featured-tile"><img src="'+image+'" alt="'+name+'" loading="lazy" onerror="this.remove();this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class=&quot;featured-tile-placeholder&quot;>P.</span>\')"><span class="featured-pill">Peace edit</span></div>'+
+       '<h3 class="featured-name">'+name+'</h3><p class="featured-price"><b>'+money(p.price_xof)+'</b></p></a></article>';
+   }).join('');
+   root.querySelectorAll('[data-fav]').forEach(btn=>btn.addEventListener('click',()=>{
+     const active=toggle('peace-favs',btn.dataset.fav);
+     const saved=read('peace-favs').some(x=>String(x)===btn.dataset.fav);
+     btn.setAttribute('aria-pressed',String(saved));btn.textContent=saved?'♥':'♡';btn.setAttribute('aria-label',saved?'Retirer des favoris':'Ajouter aux favoris');
+     if(status)status.textContent=saved?'Pièce ajoutée à vos favoris.':'Pièce retirée de vos favoris.';
+   }));
+   root.querySelectorAll('[data-compare]').forEach(btn=>btn.addEventListener('click',()=>{
+     toggle('peace-compare',btn.dataset.compare,3);
+     const saved=read('peace-compare').some(x=>String(x)===btn.dataset.compare);
+     btn.setAttribute('aria-pressed',String(saved));
+     if(status&&saved)status.textContent='Pièce ajoutée à votre sélection de comparaison ('+read('peace-compare').length+'/3).';
+     if(status&&!saved)status.textContent='Pièce retirée de la comparaison.';
+   }));
+ };
+ db.from('products').select('id,name,category,price_xof,image_url,stock,is_active,created_at').eq('is_active',true).not('image_url','is',null).order('created_at',{ascending:false}).limit(4)
+   .then(({data,error})=>{
+     if(error)throw error;
+     render((data||[]).filter(p=>p.image_url));
+   }).catch(error=>{
+     console.error('Peace Creation featured products:',error);
+     root.innerHTML='<p class="featured-empty">La sélection est momentanément indisponible. <a href="catalogue.html">Voir le catalogue ↗</a></p>';
+   });
+})();
