@@ -37,3 +37,48 @@ $("#year").textContent=new Date().getFullYear();save();render();loadLiveProducts
  }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
  targets.forEach(el=>observer.observe(el));
 })();
+
+
+/* PWA v13: mise à jour automatique du cache et installation */
+(()=>{
+ const installButton=document.createElement('button');
+ installButton.id='pwa-install';
+ installButton.type='button';
+ installButton.textContent='Installer Peace Creation';
+ installButton.hidden=true;
+ document.body.appendChild(installButton);
+ let installPrompt=null;
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  installPrompt=event;
+  installButton.hidden=false;
+ });
+ installButton.addEventListener('click',async()=>{
+  if(!installPrompt)return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt=null;
+  installButton.hidden=true;
+ });
+ window.addEventListener('appinstalled',()=>{
+  installButton.hidden=true;
+  toast('Peace Creation est installée sur votre appareil.');
+ });
+ if('serviceWorker' in navigator){
+  window.addEventListener('load',async()=>{
+   try{
+    const hadController=!!navigator.serviceWorker.controller;
+    const registration=await navigator.serviceWorker.register('./service-worker.js?v=13',{scope:'./',updateViaCache:'none'});
+    registration.update().catch(()=>{});
+    if(hadController){
+     let refreshed=false;
+     navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(refreshed)return;
+      refreshed=true;
+      window.location.reload();
+     });
+    }
+   }catch(error){console.warn('PWA indisponible :',error)}
+  });
+ }
+})();
