@@ -30,7 +30,7 @@ jobs:
           required_files=(
             index.html style.css script.js product.html product-page.css product-page.js
             storefront-v2.html storefront-v2.css storefront-v2.js admin.html admin.css admin.js
-            catalogue.html catalogue.css catalogue.js sur-mesure.html sur-mesure.css sur-mesure.js
+            catalogue.html catalogue.css catalogue.js panier.html panier.js checkout.html checkout.css checkout.js merci.html merci.js sur-mesure.html sur-mesure.css sur-mesure.js
             login.html account.css account.js compte.html account-space.js
           )
           for file in "${required_files[@]}"; do
