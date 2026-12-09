@@ -47,6 +47,9 @@ jobs:
           node --check storefront-v2.js
           node --check admin.js
           node --check catalogue.js
+          node --check panier.js
+          node --check checkout.js
+          node --check merci.js
           node --check sur-mesure.js
           node --check account.js
           node --check account-space.js
@@ -66,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html style.css script.js product.html product-page.css product-page.js storefront-v2.html storefront-v2.css storefront-v2.js admin.html admin.css admin.js catalogue.html catalogue.css catalogue.js sur-mesure.html sur-mesure.css sur-mesure.js login.html account.css account.js compte.html account-space.js _site/
+          cp index.html style.css script.js product.html product-page.css product-page.js storefront-v2.html storefront-v2.css storefront-v2.js admin.html admin.css admin.js catalogue.html catalogue.css catalogue.js panier.html panier.js checkout.html checkout.css checkout.js merci.html merci.js sur-mesure.html sur-mesure.css sur-mesure.js login.html account.css account.js compte.html account-space.js _site/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -75,6 +78,9 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
+      - name: Allow Pages artifact metadata to propagate
+        run: sleep 10
 
       - name: Deploy to GitHub Pages
         id: deployment
