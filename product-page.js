@@ -1,1 +1,80 @@
-const catalog={amina:{name:'Robe Amina',category:'Robes · Collection 01',price:28000,description:'Une robe féminine et élégante, pensée pour accompagner vos journées comme vos beaux moments.',tone:'linear-gradient(145deg,#eaded4,#d9c4bd 55%,#c4aeb0)'},sena:{name:'Ensemble Séna',category:'Ensembles · Collection 01',price:35000,description:'Un ensemble raffiné qui associe allure et aisance. Contactez-nous pour confirmer les tailles et disponibilités.',tone:'linear-gradient(145deg,#e5d8d1,#cbb8b3 55%,#a98e91)'},nadia:{name:'Robe Nadia',category:'Robes · Collection 01',price:32000,description:'Une silhouette délicate et affirmée, sélectionnée pour son élégance et son caractère.',tone:'linear-gradient(145deg,#e9e0d5,#d7c5c7 55%,#ad929b)'},mia:{name:'Ensemble Mia',category:'Ensembles · Collection 01',price:40000,description:'Une pièce au style soigné, idéale pour composer une allure personnelle et harmonieuse.',tone:'linear-gradient(145deg,#e8ddd2,#cbbcb0 55%,#9e8184)'},elise:{name:'Robe Élise',category:'Robes · Collection 01',price:30000,description:'Une silhouette essentielle aux lignes douces, pensée pour une élégance facile à porter.',tone:'linear-gradient(145deg,#e8d6c9,#c8a99a 55%,#a77f70)'},sira:{name:'Ensemble Sira',category:'Ensembles · Collection 01',price:45000,description:'Un ensemble de caractère, travaillé pour conjuguer présence et confort.',tone:'linear-gradient(145deg,#d9c9bd,#aa8b80 55%,#563b3c)'},foulard:{name:'Foulard Nuance',category:'Accessoires · Collection 01',price:8500,description:'Un accessoire délicat pour apporter une note singulière à votre silhouette.',tone:'linear-gradient(145deg,#e5d9cb,#cbb5a2 55%,#9a6f65)'},pochette:{name:'Pochette Élégance',category:'Accessoires · Collection 01',price:12000,description:'Une finition raffinée pour accompagner vos essentiels au quotidien.',tone:'linear-gradient(145deg,#d8c5b9,#b39486 55%,#704c4a)'}};const key=new URLSearchParams(location.search).get('produit')||'amina';const item=catalog[key]||catalog.amina;const money=n=>n.toLocaleString('fr-FR')+' FCFA';document.title=item.name+' — Peace Creation';document.querySelector('#crumb-name').textContent=item.name;document.querySelector('#detail-name').textContent=item.name;document.querySelector('#detail-category').textContent=item.category.toUpperCase();document.querySelector('#detail-price').textContent=money(item.price);document.querySelector('#detail-description').textContent=item.description;const visual=document.querySelector('#detail-visual');visual.style.background=item.tone;let view=0;document.querySelectorAll('.thumb').forEach(btn=>btn.addEventListener('click',()=>{view=Number(btn.dataset.view);document.querySelectorAll('.thumb').forEach(x=>x.classList.toggle('active',x===btn));visual.style.background=view===0?item.tone:view===1?'linear-gradient(145deg,#d8c2bb,#b99398 55%,#8e6871)':'linear-gradient(145deg,#eee5dc,#c5a9a5 55%,#a17b82)';visual.querySelector('.detail-monogram').textContent=view===0?'PC':view===1?'DÉTAIL':'MATIÈRE'}));document.querySelector('.gallery-next').addEventListener('click',()=>document.querySelectorAll('.thumb')[(view+1)%3].click());document.querySelectorAll('.size-options button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.size-options button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}));const qty=document.querySelector('#quantity');document.querySelector('#minus').addEventListener('click',()=>qty.value=Math.max(1,Number(qty.value)-1));document.querySelector('#plus').addEventListener('click',()=>qty.value=Math.min(10,Number(qty.value)+1));document.querySelector('#order-button').addEventListener('click',()=>{const size=document.querySelector('.size-options .selected')?.textContent||'À confirmer';const count=Math.max(1,Math.min(10,Number(qty.value)||1));const msg='Bonjour Peace Creation, je souhaite commander : '+item.name+'\nQuantité : '+count+'\nTaille : '+size+'\nPrix indicatif : '+money(item.price*count)+'\nPouvez-vous me confirmer la disponibilité et les modalités ?';window.open('https://wa.me/2290161747560?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')});const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('nav');toggle?.addEventListener('click',()=>{nav?.classList.toggle('open');toggle.textContent=nav?.classList.contains('open')?'×':'☰'});
+const SUPABASE_URL='https://dwipknpnoiwpgpcvdkis.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3aXBrbnBub2l3cGdwY3Zka2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NzMwNzUsImV4cCI6MjExMjM0OTA3NX0.envoDI3KDZ0NHJrcy3FH0JNPce2bQXbAcLaCDs0x2u0';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s);
+const money=n=>new Intl.NumberFormat('fr-FR').format(Number(n)||0)+' FCFA';
+const slugNames={amina:'Robe Amina',sena:'Ensemble Séna',nadia:'Robe Nadia',mia:'Ensemble Mia',elise:'Robe Élise',sira:'Ensemble Sira',foulard:'Foulard Nuance',pochette:'Pochette Élégance'};
+const modal=$('#order-modal');
+let product=null,selectedSize='',lastOrderMessage='';
+function setText(selector,value){const el=$(selector);if(el)el.textContent=value}
+function showUnavailable(message){setText('#detail-category','PEACE CREATION · BOUTIQUE');setText('#detail-name','Pièce indisponible');setText('#detail-price','');setText('#detail-description',message);setText('#detail-stock','');setText('#crumb-name','Indisponible');$('#order-button').disabled=true;$('#order-button').textContent='Indisponible';$('.size-options').innerHTML='<p class="size-help">Retournez au catalogue pour découvrir les pièces disponibles.</p>';$('.placeholder-note').textContent='Les pièces publiées par l’atelier apparaîtront ici.'}
+function safeImageUrl(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function updateGallery(item){
+ const visual=$('#detail-visual'),monogram=visual.querySelector('.detail-monogram'),photoUrl=safeImageUrl(item.image_url);
+ visual.style.background=photoUrl?'#eee8e0':'linear-gradient(145deg,#eaded4,#d9c4bd 55%,#c4aeb0)';
+ if(photoUrl){const img=document.createElement('img');img.className='product-photo';img.src=photoUrl;img.alt=item.name;img.loading='eager';img.onerror=()=>{img.remove();monogram.hidden=false;};visual.insertBefore(img,monogram);monogram.hidden=true;$('.placeholder-note').textContent='Photographie fournie par l’atelier Peace Creation.'}
+ else{$('.placeholder-note').textContent='Visuel de présentation provisoire. La photographie réelle sera ajoutée par la styliste.'}
+ let view=0;
+ const changeView=n=>{view=n;document.querySelectorAll('.thumb').forEach((b,i)=>b.classList.toggle('active',i===n));const img=visual.querySelector('.product-photo');if(img){img.style.transform=n===0?'scale(1)':n===1?'scale(1.18)':'scale(1.08)';img.style.objectPosition=n===2?'center 35%':'center'}else{visual.style.background=n===0?'linear-gradient(145deg,#eaded4,#d9c4bd 55%,#c4aeb0)':n===1?'linear-gradient(145deg,#d8c2bb,#b99398 55%,#8e6871)':'linear-gradient(145deg,#eee5dc,#c5a9a5 55%,#a17b82)';monogram.textContent=n===0?'PC':n===1?'DÉTAIL':'MATIÈRE'}};
+ document.querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>changeView(Number(b.dataset.view))));
+ $('.gallery-next').addEventListener('click',()=>changeView((view+1)%3));
+}
+function renderProduct(item){
+ product=item;document.title=item.name+' — Peace Creation';
+ setText('#crumb-name',item.name);setText('#detail-name',item.name);setText('#detail-category',(item.category||'Collection Peace Creation').toUpperCase());
+ setText('#detail-price',money(item.price_xof));setText('#detail-description',item.description||'Une pièce sélectionnée avec soin par Peace Creation.');
+ setText('#detail-stock',item.stock>0?(item.stock+' pièce(s) disponible(s)'):'Actuellement indisponible');
+ updateGallery(item);
+ const sizes=['XS','S','M','L','XL','XXL','Sur mesure'];
+ $('.size-options').innerHTML='';
+ sizes.forEach(size=>{const b=document.createElement('button');b.type='button';b.textContent=size;if(size==='Sur mesure')b.className='custom-size';b.addEventListener('click',()=>{selectedSize=size;document.querySelectorAll('.size-options button').forEach(x=>x.classList.toggle('selected',x===b))});$('.size-options').append(b)});
+ const qty=$('#quantity');qty.min='1';qty.max=String(Math.max(1,Math.min(10,Number(item.stock)||1)));qty.value='1';
+ $('#minus').onclick=()=>qty.value=String(Math.max(1,Number(qty.value)-1));
+ $('#plus').onclick=()=>qty.value=String(Math.min(Number(qty.max),Number(qty.value)+1));
+ $('#order-button').disabled=Number(item.stock)<1;
+ $('#order-button').textContent=Number(item.stock)>0?'Commander cette pièce':'Indisponible pour le moment';
+ $('#order-button').onclick=()=>{if(Number(item.stock)<1)return;if(!selectedSize){setText('#detail-stock','Choisissez une taille pour continuer.');$('.size-options').scrollIntoView({behavior:'smooth',block:'center'});return}openOrder()};
+}
+function openOrder(){
+ const qty=Math.max(1,Math.min(Number($('#quantity').value)||1,Number(product.stock)));
+ setText('#order-product',product.name+' · '+selectedSize+' · '+qty+' × '+money(product.price_xof)+' = '+money(qty*product.price_xof));
+ $('#order-form').hidden=false;$('#order-success').hidden=true;setText('#order-status','');$('#order-submit').disabled=false;$('#order-submit').textContent='Envoyer ma demande';modal.hidden=false;document.body.classList.add('order-lock');$('#order-name').focus();
+}
+function closeOrder(){modal.hidden=true;document.body.classList.remove('order-lock')}
+document.querySelectorAll('[data-order-close]').forEach(b=>b.addEventListener('click',closeOrder));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeOrder()});
+$('#order-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(!product)return;
+ const qty=Math.max(1,Math.min(Number($('#quantity').value)||1,Number(product.stock)));
+ const name=$('#order-name').value.trim(),phone=$('#order-phone').value.trim(),city=$('#order-city').value.trim(),address=$('#order-address').value.trim(),payment=$('#order-payment').value,notes=$('#order-notes').value.trim();
+ if(!name||!phone||!city||!address||!selectedSize)return;
+ const button=$('#order-submit');button.disabled=true;button.textContent='Enregistrement…';setText('#order-status','Vérification de la disponibilité…');
+ try{
+  const {data:latest,error:loadError}=await db.from('products').select('id,name,price_xof,stock,is_active').eq('id',product.id).eq('is_active',true).maybeSingle();
+  if(loadError)throw loadError;if(!latest)throw new Error('Cette pièce n’est plus disponible.');
+  if(Number(latest.stock)<qty)throw new Error('Le stock vient de changer. Veuillez ajuster la quantité.');
+  const {data:{session}}=await db.auth.getSession();
+  const total=Number(latest.price_xof)*qty;
+  const orderNotes=['Taille : '+selectedSize,'Ville : '+city,'Adresse : '+address,notes?'Précisions : '+notes:''].filter(Boolean).join('\n');
+  const payload={customer_id:session?.user?.id||null,customer_name:name,customer_phone:phone,items:[{product_id:latest.id,name:latest.name,quantity:qty,unit_price_xof:Number(latest.price_xof),size:selectedSize}],total_xof:total,payment_method:payment,payment_status:'pending',status:'new',notes:orderNotes};
+  const {error}=await db.from('orders').insert(payload);if(error)throw error;
+  lastOrderMessage='Bonjour Peace Creation, ma demande de commande vient d’être enregistrée :\n'+latest.name+'\nTaille : '+selectedSize+'\nQuantité : '+qty+'\nTotal : '+money(total)+'\nNom : '+name+'\nTéléphone : '+phone+'\nVille : '+city+'\nAdresse : '+address+'\nMode de règlement souhaité : '+payment+'\nMerci de me confirmer les modalités.';
+  $('#order-form').hidden=true;$('#order-success').hidden=false;
+ }catch(error){setText('#order-status',error.message||'Une erreur est survenue. Réessayez.');button.disabled=false;button.textContent='Réessayer'}
+});
+$('#order-whatsapp').addEventListener('click',()=>window.open('https://wa.me/2290161747560?text='+encodeURIComponent(lastOrderMessage),'_blank','noopener,noreferrer'));
+async function loadProduct(){
+ const params=new URLSearchParams(location.search),id=params.get('id'),slug=params.get('produit');
+ let query=db.from('products').select('id,name,category,description,price_xof,image_url,stock,is_active').eq('is_active',true);
+ if(id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))query=query.eq('id',id);
+ else if(slug)query=query.eq('name',slugNames[slug]||slug);
+ else{showUnavailable('Aucune pièce n’a été sélectionnée. Revenez au catalogue pour choisir un article.');return}
+ const {data,error}=await query.limit(1).maybeSingle();
+ if(error){showUnavailable('Impossible de charger cette pièce depuis la boutique. Actualisez la page ou contactez l’atelier.');console.error('Peace Creation product load:',error);return}
+ if(!data){showUnavailable('Cette pièce n’est pas encore publiée ou n’est plus disponible. Consultez le catalogue ou contactez la styliste.');return}
+ renderProduct(data);
+}
+const toggle=$('.menu-toggle'),nav=$('nav');
+toggle?.addEventListener('click',()=>{nav?.classList.toggle('open');toggle.textContent=nav?.classList.contains('open')?'×':'☰'});
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+loadProduct();
