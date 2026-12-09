@@ -1,0 +1,46 @@
+name: Extract Peace Creation Reference ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract uploaded ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s peace-creation.zip
+          rm -rf reference-source
+          mkdir -p reference-source
+          unzip -q peace-creation.zip -d /tmp/peace-creation-archive
+          project_dir="$(find /tmp/peace-creation-archive -type f -name package.json -printf '%h\n' | head -n 1)"
+          if [[ -z "$project_dir" ]]; then
+            echo "::error::No package.json found in peace-creation.zip"
+            unzip -l peace-creation.zip
+            exit 1
+          fi
+          cp -a "$project_dir"/. reference-source/
+          echo "Extracted project from: $project_dir"
+          find reference-source -maxdepth 3 -type f -print | sort
+
+      - name: Commit extracted reference source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reference-source
+          if git diff --cached --quiet; then
+            echo "No extracted source changes to commit."
+            exit 0
+          fi
+          git commit -m "Extract uploaded Peace Creation reference project"
+          git push
