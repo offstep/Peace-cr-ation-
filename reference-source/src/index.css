@@ -1,0 +1,9 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body{@apply bg-creme text-encre font-texte}
+h1,h2,h3{@apply font-titre}
+@layer components{
+.btn{@apply inline-flex items-center justify-center rounded-full border border-bordeaux bg-bordeaux px-5 py-2 text-creme}
+.btn2{@apply inline-flex items-center justify-center rounded-full border border-bordeaux px-5 py-2 text-bordeaux}
+.champ{@apply w-full border-b border-encre/30 bg-transparent py-3 outline-none focus:border-bordeaux}
+.page{@apply mx-auto max-w-6xl px-5 py-10}
+}
