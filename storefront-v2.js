@@ -26,3 +26,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();$("#nav").c
 document.addEventListener("click",e=>{if(window.innerWidth<=650&&!e.target.closest("header")&&$("#nav").classList.contains("open")){$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")}});
 async function loadLiveProducts(){try{const {data,error}=await db.from("products").select("id,name,category,description,price_xof,image_url,stock,is_active").eq("is_active",true).order("created_at",{ascending:false});if(error)throw error;if(data&&data.length){const palette=[["#e7d9cc","#9a6f65"],["#d8c7b9","#66504a"],["#e6d8d1","#b38d83"],["#d6d0c5","#847c70"]];items=data.map((p,i)=>({id:p.id,name:p.name,cat:p.category,price:Number(p.price_xof),tag:"Pièce de l’atelier",tone:palette[i%palette.length][0],fabric:palette[i%palette.length][1],image_url:p.image_url,stock:p.stock,description:p.description,real:true}));render()}}catch(e){console.error("Catalogue homepage:",e)}}
 $("#year").textContent=new Date().getFullYear();save();render();loadLiveProducts();
+/* V12 — apparitions douces au défilement, sans modifier les interactions existantes. */
+(()=>{
+ const targets=document.querySelectorAll('.hero>div,.custom-feature-copy,.custom-feature-mark,.trust,.collection-rail,.shop,.editorial>div,.journal,.newsletter');
+ if(!('IntersectionObserver' in window))return;
+ document.body.classList.add('reveal-ready');
+ targets.forEach((el,i)=>{el.classList.add('reveal-item');el.style.transitionDelay=(i%3)*70+'ms'});
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+ }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach(el=>observer.observe(el));
+})();
