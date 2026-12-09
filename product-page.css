@@ -106,3 +106,6 @@
     letter-spacing: .15em;
   }
 }
+
+/* Harmonisation des liens et flèches : palette Peace Creation, jamais de bleu navigateur. */
+a { color: var(--wine, inherit); }
