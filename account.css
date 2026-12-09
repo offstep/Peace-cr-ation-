@@ -73,3 +73,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #8a5965;outline-offset:3p
 [hidden]{display:none!important}
 .otp-help{font:12px/1.7 'DM Sans',sans-serif;color:#897b74;margin:0 0 18px}
 .otp-resend{display:block;margin:18px auto 0;border:0;background:transparent;color:#653342;font:700 10px 'DM Sans',sans-serif;letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* Harmonisation des liens et flèches : palette Peace Creation, jamais de bleu navigateur. */
+a { color: var(--wine, inherit); }
