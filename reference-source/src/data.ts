@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 
 const SUPABASE_URL = 'https://dwipknpnoiwpgpcvdkis.supabase.co'
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3aXBrbnBub2l3cGdwY3Zka2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NzMwNzUsImV4cCI6MjExMjM0OTA3NX0.envoDI3KDZ0NHJrcy3FH0JNPce2bQXbAcLaCDs0x2u0'
+// Réutilise le projet Supabase existant de Peace Creation.
 export const db = createClient(SUPABASE_URL, SUPABASE_KEY)
 
 export const wa = (message: string) => `https://wa.me/2290161747560?text=${encodeURIComponent(message)}`
