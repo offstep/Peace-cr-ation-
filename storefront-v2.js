@@ -18,7 +18,7 @@ $("#filters").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;cat=
 $("#search").oninput=e=>{q=e.target.value.toLowerCase().trim();render()};$("#sort").onchange=e=>{sort=e.target.value;render()};
 $("#custom-link").href="sur-mesure.html";
 $("#newsletter").onsubmit=e=>{e.preventDefault();$("#newsletter-msg").textContent="Merci pour votre intérêt ! L’inscription sera activée dès la connexion du service newsletter.";toast("Merci, votre intérêt est bien noté.")};
-$("#menu").onclick=()=>{$("#nav").classList.toggle("open");$("#menu").setAttribute("aria-expanded",$("#nav").classList.contains("open")?"true":"false")};
+$("#menu").onclick=()=>{$("#nav").classList.toggle("open");let opened=$("#nav").classList.contains("open");$("#menu").setAttribute("aria-expanded",opened?"true":"false");$("#menu").setAttribute("aria-label",opened?"Fermer le menu":"Ouvrir le menu")};
 $("#nav").onclick=e=>{if(e.target.tagName==="A"){$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")}});
 document.addEventListener("click",e=>{if(window.innerWidth<=650&&!e.target.closest("header")&&$("#nav").classList.contains("open")){$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")}});
