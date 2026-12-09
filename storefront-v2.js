@@ -68,7 +68,7 @@ $("#year").textContent=new Date().getFullYear();save();render();loadLiveProducts
   window.addEventListener('load',async()=>{
    try{
     const hadController=!!navigator.serviceWorker.controller;
-    const registration=await navigator.serviceWorker.register('./service-worker.js?v=13',{scope:'./',updateViaCache:'none'});
+    const registration=await navigator.serviceWorker.register('./service-worker.js?v=18',{scope:'./',updateViaCache:'none'});
     registration.update().catch(()=>{});
     if(hadController){
      let refreshed=false;
