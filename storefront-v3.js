@@ -59,7 +59,7 @@
  const root=document.getElementById('featured-grid');
  if(!root||!window.supabase)return;
  const SUPABASE_URL='https://dwipknpnoiwpgpcvdkis.supabase.co';
- const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdWIiLCJyZWYiOiJkd2lwa25wbm9pd3BncGN2ZGtpcyIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2NzczMDc1LCJleHAiOjIxMTIzNDkwNzd9.envoDI3KDZ0NHJrcy3FH0JNPce2bQXbAcLaCDs0x2u0';
+ const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3aXBrbnBub2l3cGdwY3Zka2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NzMwNzUsImV4cCI6MjExMjM0OTA3NX0.envoDI3KDZ0NHJrcy3FH0JNPce2bQXbAcLaCDs0x2u0';
  const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
  const status=document.getElementById('featured-status');
  const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}};
