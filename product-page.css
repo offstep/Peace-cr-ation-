@@ -136,3 +136,7 @@ a { color: var(--wine, inherit); }
 .order-back-link{display:block;margin:14px auto 0;border:0;background:none;color:#653342;text-decoration:underline;cursor:pointer}
 body.order-lock{overflow:hidden}
 @media(max-width:520px){.order-dialog{padding:26px 18px}.order-dialog h2{font-size:29px}.order-fields{grid-template-columns:1fr}}
+
+.product-added{position:fixed;left:50%;bottom:22px;z-index:120;transform:translateX(-50%);max-width:calc(100% - 30px);padding:15px 20px;background:#43232e;color:#fffaf5;font-size:11px;box-shadow:0 12px 35px #21151b45}
+.product-added[hidden]{display:none}.product-added a{color:#f1d7ca;margin-left:10px;text-decoration:underline}
+#order-button:disabled{opacity:.55;cursor:not-allowed}
