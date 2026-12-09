@@ -292,3 +292,28 @@ header nav a:hover,header nav a:focus-visible{
 @media(prefers-reduced-motion:reduce){
   header nav a,.logo,.actions button,#menu{transition:none}
 }
+
+
+/* V7 — la création sur mesure devient un point fort dès le premier écran */
+.custom-feature{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);
+  align-items:center;gap:clamp(30px,7vw,100px);
+  padding:clamp(48px,6vw,82px) clamp(7vw,12vw,170px);
+  background:radial-gradient(ellipse at 82% 45%,rgba(216,183,167,.18),transparent 34%),linear-gradient(115deg,#3b222c,#593542 58%,#704b53);
+  border-block:1px solid rgba(255,255,255,.12);
+}
+.custom-feature .custom-feature-copy{max-width:660px}
+.custom-feature h2{max-width:620px;font-size:clamp(42px,5.2vw,68px);line-height:1.06;letter-spacing:-.04em}
+.custom-feature>div>p:not(.eyebrow){max-width:470px;margin:18px 0 26px;color:#e5d6ce;font-size:13px;line-height:1.9}
+.custom-feature .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;text-decoration:none;font-size:9px;letter-spacing:.12em}
+.custom-feature-mark{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(245,230,219,.28);background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 42px rgba(22,10,15,.18);transform:rotate(2deg)}
+.custom-feature-mark span{font:italic 92px 'Playfair Display';color:#f3e3d8;text-shadow:0 5px 18px #1d101766}
+.custom-feature-mark small{font-size:8px;letter-spacing:.24em;color:#e2c9bd}
+@media(max-width:650px){
+ .custom-feature{grid-template-columns:1fr;gap:25px;padding:44px 7vw 42px}
+ .custom-feature h2{font-size:clamp(39px,10vw,49px)}
+ .custom-feature>div>p:not(.eyebrow){font-size:12px;margin:15px 0 22px}
+ .custom-feature-mark{min-height:135px;max-width:100%;transform:none}
+ .custom-feature-mark span{font-size:66px}.custom-feature-mark small{font-size:7px}
+ .custom-feature .btn{min-height:48px;padding:0 14px;font-size:8px}
+}
