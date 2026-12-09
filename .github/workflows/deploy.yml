@@ -44,6 +44,11 @@ jobs:
             sur-mesure.html
             sur-mesure.css
             sur-mesure.js
+            login.html
+            account.css
+            account.js
+            compte.html
+            account-space.js
           )
           for file in "${required_files[@]}"; do
             if [[ ! -s "$file" ]]; then
@@ -59,6 +64,8 @@ jobs:
           node --check storefront-v2.js
           node --check catalogue.js
           node --check sur-mesure.js
+          node --check account.js
+          node --check account-space.js
 
   deploy:
     needs: validate
@@ -75,7 +82,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html style.css script.js product.html product-page.css product-page.js storefront-v2.html storefront-v2.css storefront-v2.js admin.html catalogue.html catalogue.css catalogue.js sur-mesure.html sur-mesure.css sur-mesure.js _site/
+          cp index.html style.css script.js product.html product-page.css product-page.js storefront-v2.html storefront-v2.css storefront-v2.js admin.html catalogue.html catalogue.css catalogue.js sur-mesure.html sur-mesure.css sur-mesure.js login.html account.css account.js compte.html account-space.js _site/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
