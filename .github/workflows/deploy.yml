@@ -34,6 +34,10 @@ jobs:
             product.html
             product-page.css
             product-page.js
+            storefront-v2.html
+            storefront-v2.css
+            storefront-v2.js
+            admin.html
           )
           for file in "${required_files[@]}"; do
             if [[ ! -s "$file" ]]; then
@@ -46,6 +50,7 @@ jobs:
         run: |
           node --check script.js
           node --check product-page.js
+          node --check storefront-v2.js
 
   deploy:
     needs: validate
@@ -62,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html style.css script.js product.html product-page.css product-page.js _site/
+          cp index.html style.css script.js product.html product-page.css product-page.js storefront-v2.html storefront-v2.css storefront-v2.js admin.html _site/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
