@@ -109,3 +109,30 @@
 
 /* Harmonisation des liens et flèches : palette Peace Creation, jamais de bleu navigateur. */
 a { color: var(--wine, inherit); }
+
+/* Product detail data from Supabase */
+.detail-stock{font-size:11px;color:var(--muted);margin:8px 0 0;letter-spacing:.04em}
+.detail-stock:empty{display:none}
+.product-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .35s ease}
+.detail-main .detail-monogram{position:relative;z-index:1}
+.detail-main>small{z-index:2}
+.detail-main:before,.detail-main:after{z-index:1;pointer-events:none}
+.detail-main:has(.product-photo) .detail-monogram{display:none}
+.order-modal[hidden]{display:none}
+.order-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.order-backdrop{position:absolute;inset:0;background:rgba(35,25,25,.62);backdrop-filter:blur(4px)}
+.order-dialog{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:#fbf7f0;color:#302923;padding:32px;box-shadow:0 24px 80px #21150f40}
+.order-dialog h2{font:500 34px/1.12 'Playfair Display';margin:8px 0 12px}
+.order-close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:28px;color:#653342;cursor:pointer}
+.order-product{font-size:12px;color:#653342;border-bottom:1px solid #e4d9cf;padding-bottom:16px;margin-bottom:18px}
+.order-dialog form{display:grid;gap:13px}
+.order-dialog label{display:grid;gap:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6e5c54}
+.order-dialog input,.order-dialog select,.order-dialog textarea{width:100%;border:1px solid #ded2c8;background:#fffdfa;color:#302923;padding:12px;font:13px 'DM Sans';border-radius:0;min-width:0}
+.order-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.order-legal{font-size:10px;line-height:1.7;color:#84776e;margin:0}
+.order-status{font-size:12px;color:#9a423d;min-height:16px;margin:0}
+#order-success h3{font:500 25px 'Playfair Display';margin:16px 0 8px}
+#order-success p{font-size:12px;line-height:1.8;color:#74665d}
+.order-back-link{display:block;margin:14px auto 0;border:0;background:none;color:#653342;text-decoration:underline;cursor:pointer}
+body.order-lock{overflow:hidden}
+@media(max-width:520px){.order-dialog{padding:26px 18px}.order-dialog h2{font-size:29px}.order-fields{grid-template-columns:1fr}}
