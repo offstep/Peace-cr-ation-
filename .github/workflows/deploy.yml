@@ -29,6 +29,10 @@ jobs:
       - name: Install dependencies and build the ZIP application
         working-directory: reference-source
         run: npm install && npm run build
+      - name: Publish the newly uploaded Peace Creation HTML as the homepage
+        run: |
+          set -euo pipefail
+          cp peace-creation-v2.html reference-source/dist/index.html
       - name: Keep the existing protected account and order flows
         run: |
           set -euo pipefail
