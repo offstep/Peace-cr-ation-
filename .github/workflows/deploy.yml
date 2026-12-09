@@ -1,6 +1,8 @@
 name: Deploy Peace Creation
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -16,16 +18,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate and prepare static website
+      - name: Validate required website files
         run: |
           set -euo pipefail
           required_files=(
@@ -42,8 +41,28 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check product-page.js
+
+  deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare static website
+        run: |
+          set -euo pipefail
           mkdir -p _site
-          cp "${required_files[@]}" _site/
+          cp index.html style.css script.js product.html product-page.css product-page.js _site/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
