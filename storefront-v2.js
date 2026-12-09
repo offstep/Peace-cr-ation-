@@ -83,3 +83,33 @@ $("#year").textContent=new Date().getFullYear();save();render();loadLiveProducts
   });
  }
 })();
+
+/* V20 — carrousel d’accueil : commandes, gestes tactiles et lecture accessible. */
+(()=>{
+ const root=document.getElementById('peace-hero');
+ if(!root)return;
+ const slides=[...root.querySelectorAll('.hero-slide')],dots=[...root.querySelectorAll('[data-hero-dot]')],bar=document.getElementById('hero-progress');
+ const prev=document.getElementById('hero-prev'),next=document.getElementById('hero-next');
+ if(slides.length<2)return;
+ let index=0,timer=null,started=0,remaining=6500,paused=false,touchX=0;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function show(n){
+  index=(n+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{const active=i===index;slide.classList.toggle('is-active',active);slide.setAttribute('aria-hidden',active?'false':'true');});
+  dots.forEach((dot,i)=>{const active=i===index;dot.classList.toggle('is-active',active);if(active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
+  if(bar){bar.style.transition='none';bar.style.width='0%';requestAnimationFrame(()=>{bar.style.transition='width 6500ms linear';bar.style.width='100%'})}
+  remaining=6500;started=Date.now();restart();
+ }
+ function stop(){if(timer){clearTimeout(timer);timer=null}if(!paused&&started)remaining=Math.max(0,remaining-(Date.now()-started));if(bar){bar.style.transition='none';bar.style.width=(100*(1-remaining/6500))+'%'}}
+ function restart(){if(timer)clearTimeout(timer);if(reduced||paused)return;started=Date.now();timer=setTimeout(()=>show(index+1),remaining)}
+ function pause(){if(paused)return;paused=true;stop()}
+ function resume(){if(!paused)return;paused=false;restart()}
+ prev?.addEventListener('click',()=>show(index-1));next?.addEventListener('click',()=>show(index+1));
+ dots.forEach(dot=>dot.addEventListener('click',()=>show(Number(dot.dataset.heroDot))));
+ root.addEventListener('mouseenter',pause);root.addEventListener('mouseleave',resume);
+ root.addEventListener('focusin',pause);root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))resume()});
+ root.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+ root.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1))},{passive:true});
+ document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+ show(0);
+})();
