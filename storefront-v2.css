@@ -317,3 +317,11 @@ header nav a:hover,header nav a:focus-visible{
  .custom-feature-mark span{font-size:66px}.custom-feature-mark small{font-size:7px}
  .custom-feature .btn{min-height:48px;padding:0 14px;font-size:8px}
 }
+
+/* Interactions — retours visuels et états accessibles */
+#toast{position:fixed;z-index:40;left:50%;bottom:24px;transform:translate(-50%,18px);background:var(--dark);color:#fffaf5;padding:13px 20px;font-size:11px;letter-spacing:.04em;box-shadow:0 12px 32px #24151b30;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#drawer-foot .btn:disabled{opacity:.45;cursor:not-allowed}
+#menu:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.visual:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.heart[aria-pressed="true"]{background:var(--wine);color:white}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
