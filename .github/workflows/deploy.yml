@@ -25,16 +25,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Prepare static website
+      - name: Validate and prepare static website
         run: |
+          set -euo pipefail
+          required_files=(
+            index.html
+            style.css
+            script.js
+            product.html
+            product-page.css
+            product-page.js
+          )
+          for file in "${required_files[@]}"; do
+            if [[ ! -s "$file" ]]; then
+              echo "::error file=$file::Required website file is missing or empty."
+              exit 1
+            fi
+          done
           mkdir -p _site
-          cp index.html style.css script.js product.html product-page.css product-page.js _site/
+          cp "${required_files[@]}" _site/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload website artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
