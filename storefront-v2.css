@@ -325,3 +325,22 @@ header nav a:hover,header nav a:focus-visible{
 #menu:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.visual:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
 .heart[aria-pressed="true"]{background:var(--wine);color:white}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* V8 — retours visuels des interactions */
+#pc-toast{
+ position:fixed;left:50%;bottom:26px;z-index:60;
+ max-width:calc(100% - 32px);padding:14px 20px;
+ background:linear-gradient(135deg,#43232e,#68404b);color:#fffaf5;
+ border:1px solid rgba(255,255,255,.18);border-radius:3px;
+ box-shadow:0 12px 35px rgba(34,18,24,.25);
+ font-size:11px;letter-spacing:.04em;text-align:center;
+ opacity:0;visibility:hidden;transform:translate(-50%,14px);
+ transition:opacity .22s,transform .22s,visibility .22s;
+}
+#pc-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#modal .quick .link{margin:12px 0 0;min-height:42px;padding:0 14px}
+#modal .quick label{display:block;margin:16px 0 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+#modal .quick .btn{display:block;text-align:center}
+.heart[aria-pressed="true"]{background:var(--wine);color:#fff}
+@media(prefers-reduced-motion:reduce){#pc-toast{transition:none}}
