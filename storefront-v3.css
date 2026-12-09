@@ -192,3 +192,32 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .inspire-head h2{margin:0;font:500 clamp(32px,3.5vw,46px)/1 var(--serif);letter-spacing:-.035em}
 @media(max-width:760px){.inspire-wrap{padding:28px 20px 32px}.inspire-head h2{font-size:34px}}
 @media(max-width:390px){.inspire-head h2{font-size:30px}}
+
+
+/* Sélection de produits Peace Creation */
+.featured-products{background:var(--paper);padding-top:82px;padding-bottom:88px}
+.featured-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
+.featured-heading .eyebrow{margin-bottom:14px}
+.featured-heading h2{margin:0;font:500 clamp(42px,5vw,62px)/.98 var(--serif);letter-spacing:-.04em}
+.featured-heading h2 em{color:var(--wine);font-weight:400}
+.featured-intro{margin:13px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+.featured-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 17px}
+.featured-card{position:relative;min-width:0}
+.featured-card-link{display:block;color:var(--ink);text-decoration:none}
+.featured-tile{aspect-ratio:1/1;position:relative;overflow:hidden;display:grid;place-items:center;background:#eee6dd;border-radius:3px}
+.featured-tile img{width:100%;height:100%;object-fit:cover;transition:transform .65s var(--ease)}
+.featured-card-link:hover .featured-tile img{transform:scale(1.045)}
+.featured-tile-placeholder{font:italic 58px var(--serif);color:#9a7770}
+.featured-pill{position:absolute;left:11px;top:11px;background:var(--paper);padding:7px 10px;color:var(--wine);font-size:7px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.featured-fav,.featured-compare{position:absolute;right:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:#fbf8f3ed;color:var(--wine);font-size:19px;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 12px #30262312}
+.featured-fav{top:10px}
+.featured-compare{top:51px;font-size:15px}
+.featured-fav[aria-pressed="true"]{background:var(--wine);color:white}
+.featured-compare[aria-pressed="true"]{background:var(--wine);color:white}
+.featured-name{font:500 22px/1.15 var(--serif);margin:13px 0 5px}
+.featured-price{margin:0;color:var(--muted);font-size:11px}
+.featured-price b{color:var(--wine);font-weight:700}
+.featured-loading,.featured-empty{grid-column:1/-1;margin:0;padding:34px 18px;text-align:center;color:var(--muted);font-size:12px;background:#f5f0e8}
+.featured-status{min-height:16px;margin:12px 0 0;color:var(--wine);font-size:10px}
+@media(max-width:900px){.featured-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 13px}}
+@media(max-width:650px){.featured-products{padding:64px 20px 70px}.featured-heading{align-items:flex-end}.featured-heading h2{font-size:46px}.featured-intro{max-width:260px;font-size:11px}.featured-heading>.text-link{font-size:8px;white-space:nowrap}.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 11px}.featured-name{font-size:18px}.featured-price{font-size:10px}.featured-fav,.featured-compare{width:31px;height:31px}.featured-compare{top:47px}}
