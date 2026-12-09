@@ -1,6 +1,8 @@
 name: Deploy Peace Creation
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -16,7 +18,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required website files
+        run: |
+          set -euo pipefail
+          required_files=(
+            index.html
+            style.css
+            script.js
+            product.html
+            product-page.css
+            product-page.js
+          )
+          for file in "${required_files[@]}"; do
+            if [[ ! -s "$file" ]]; then
+              echo "::error file=$file::Required website file is missing or empty."
+              exit 1
+            fi
+          done
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check product-page.js
+
   deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -27,6 +60,7 @@ jobs:
 
       - name: Prepare static website
         run: |
+          set -euo pipefail
           mkdir -p _site
           cp index.html style.css script.js product.html product-page.css product-page.js _site/
 
@@ -34,7 +68,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload website artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
