@@ -2,6 +2,11 @@ name: Extract Peace Creation Reference ZIP
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'peace-creation.zip'
+      - '.github/workflows/unzip-reference.yml'
 
 permissions:
   contents: write
