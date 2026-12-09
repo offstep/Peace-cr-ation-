@@ -481,9 +481,9 @@ header.site-header nav a,header.site-header nav button{display:flex!important;pa
 .stories article{position:relative;min-height:185px;overflow:hidden;padding-top:30px}
 .stories article:after{content:"";display:block;width:100%;height:100px;margin-top:16px;background-size:cover;background-position:center 35%;filter:saturate(.8);transition:transform .6s}
 .stories article:hover:after{transform:scale(1.035)}
-.stories article:nth-child(1):after{background-image:url("https://cdn.marblism.com/W3MZFNNXZrg.webp")}
-.stories article:nth-child(2):after{background-image:url("https://merrachi.com/cdn/shop/files/FW25-Look3.jpg?v=1757580431&width=700")}
-.stories article:nth-child(3):after{background-image:url("https://wannifuga.com/cdn/shop/collections/IMG-20230419-WA0020.jpg?v=1681923132")}
+.stories article:nth-child(1):after{background-image:url("https://images.pexels.com/photos/35009940/pexels-photo-35009940.jpeg?auto=compress&cs=tinysrgb&w=1200")}
+.stories article:nth-child(2):after{background-image:url("https://images.pexels.com/photos/40523255/pexels-photo-40523255.jpeg?auto=compress&cs=tinysrgb&w=900")}
+.stories article:nth-child(3):after{background-image:url("https://images.pexels.com/photos/40469237/pexels-photo-40469237.jpeg?auto=compress&cs=tinysrgb&w=900")}
 .reveal-ready .hero>div,.reveal-ready .custom-feature-copy,.reveal-ready .custom-feature-mark,.reveal-ready .shop,.reveal-ready .editorial>div,.reveal-ready .journal,.reveal-ready .newsletter{transition:opacity .65s ease,transform .65s ease}
 .reveal-ready .reveal-item{opacity:0;transform:translateY(22px)}
 .reveal-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
