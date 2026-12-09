@@ -52,16 +52,3 @@
     images.forEach(image => observer.observe(image));
   }
 })();
-
-/* Carrousel inspiration — navigation horizontale accessible. */
-(()=>{
- const track=document.getElementById('inspire-track');
- if(!track)return;
- const step=()=>Math.min(track.clientWidth*.78,380);
- document.querySelector('[data-inspire-prev]')?.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
- document.querySelector('[data-inspire-next]')?.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
- track.addEventListener('keydown',event=>{
-  if(event.key==='ArrowRight'){event.preventDefault();track.scrollBy({left:step(),behavior:'smooth'})}
-  if(event.key==='ArrowLeft'){event.preventDefault();track.scrollBy({left:-step(),behavior:'smooth'})}
- });
-})();
