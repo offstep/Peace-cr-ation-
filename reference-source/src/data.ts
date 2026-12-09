@@ -1,12 +1,35 @@
-export const WHATSAPP = '2290100000000' // provisoire
-export const wa = (t: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`
-export const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA'
-export type Produit = { id: string; nom: string; cat: string; prix: number; images: string[] }
-// Photos : fichiers dans public/images, ex. images: ['images/robe.jpg']
-export const HERO = ''
-const p = (id: string, nom: string, cat: string, prix: number): Produit => ({ id, nom, cat, prix, images: [] })
-export const PRODUITS = [
-  p('amina', 'Robe Amina', 'Robes', 28000), p('sena', 'Ensemble Séna', 'Ensembles', 35000),
-  p('afi', 'Jupe Afi', 'Jupes', 15000), p('nadia', 'Robe Nadia', 'Robes', 32000),
-  p('ife', 'Blouse Ifè', 'Hauts', 12000), p('mia', 'Ensemble Mia', 'Ensembles', 40000),
-]
+import { createClient } from '@supabase/supabase-js'
+
+const SUPABASE_URL = 'https://dwipknpnoiwpgpcvdkis.supabase.co'
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3aXBrbnBub2l3cGdwY3ZkaXMiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5Njc3MzA3NSwiZXhwIjoyMTEyMzQ5MDc1fQ.envoDI3KDZ0NHJrcy3FH0JNPce2bQXbAcLaCDs0x2u0'
+export const db = createClient(SUPABASE_URL, SUPABASE_KEY)
+
+export const wa = (message: string) => `https://wa.me/2290161747560?text=${encodeURIComponent(message)}`
+export const fcfa = (n: number) => new Intl.NumberFormat('fr-FR').format(Number(n) || 0) + ' FCFA'
+
+export type Produit = {
+  id: string
+  nom: string
+  cat: string
+  prix: number
+  images: string[]
+  description: string
+  stock: number
+}
+
+export async function loadProduits(): Promise<Produit[]> {
+  const { data, error } = await db.from('products')
+    .select('id,name,category,description,price_xof,image_url,stock,is_active,created_at')
+    .eq('is_active', true)
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return (data || []).map((p: any) => ({
+    id: String(p.id),
+    nom: p.name,
+    cat: p.category || 'Autres',
+    prix: Number(p.price_xof) || 0,
+    images: p.image_url ? [p.image_url] : [],
+    description: p.description || '',
+    stock: Number(p.stock) || 0
+  }))
+}

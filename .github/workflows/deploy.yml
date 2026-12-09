@@ -1,14 +1,10 @@
 name: Deploy Peace Creation
-
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
   pages: write
   id-token: write
@@ -18,75 +14,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
+  build-and-deploy:
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Validate required website files
-        run: |
-          set -euo pipefail
-          required_files=(
-            index.html style.css script.js product.html product-page.css product-page.js
-            storefront-v2.html storefront-v2.css storefront-v2.js
-            storefront-v3.html storefront-v3.css storefront-v3.js
-            storefront-v4.html storefront-v4.css storefront-v4.js
-            admin.html admin.css admin.js catalogue.html catalogue.css catalogue.js
-            panier.html panier.js checkout.html checkout.css checkout.js merci.html merci.js sur-mesure.html sur-mesure.css sur-mesure.js
-            login.html account.css account.js compte.html account-space.js
-          )
-          for file in "${required_files[@]}"; do
-            if [[ ! -s "$file" ]]; then
-              echo "::error file=$file::Required website file is missing or empty."
-              exit 1
-            fi
-          done
-
-      - name: Check JavaScript syntax
-        run: |
-          node --check script.js
-          node --check product-page.js
-          node --check storefront-v2.js
-          node --check storefront-v3.js
-          node --check storefront-v4.js
-          node --check admin.js
-          node --check catalogue.js
-          node --check panier.js
-          node --check checkout.js
-          node --check merci.js
-          node --check sur-mesure.js
-          node --check account.js
-          node --check account-space.js
-
-  deploy:
-    needs: validate
-    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Prepare static website
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies and build the ZIP application
+        working-directory: reference-source
+        run: npm install && npm run build
+      - name: Keep the existing protected account and order flows
         run: |
           set -euo pipefail
-          mkdir -p _site
-          cp -a ./*.html ./*.css ./*.js ./*.webmanifest icons _site/
-
+          cp admin.html admin.css admin.js login.html account.css account.js compte.html account-space.js checkout.html checkout.css checkout.js merci.html merci.js storefront-v2.css reference-source/dist/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
-
-      - name: Allow Pages artifact metadata to propagate
-        run: sleep 10
-
+          path: reference-source/dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,84 +1,47 @@
 import { FormEvent, useState } from 'react'
 import { Trash2 } from 'lucide-react'
-import { HERO, PRODUITS, fcfa, wa } from './data'
+import { Produit, fcfa, wa } from './data'
 import { usePanier } from './cart'
-import { Grille, Photo, Quantite } from './ui'
+
 type Panier = ReturnType<typeof usePanier>
+const Photo = ({ src, alt }: { src?: string; alt: string }) => <div className="product-photo">{src ? <img src={src} alt={alt} loading="lazy"/> : <div className="photo-empty">Peace Creation</div>}</div>
+const Grille = ({ items }: { items: Produit[] }) => <div className="product-grid">{items.map(p => <a className="product-card" key={p.id} href={`#/produit/${p.id}`}><Photo src={p.images[0]} alt={p.nom}/><span className="category">{p.cat}</span><h3>{p.nom}</h3><p>{fcfa(p.prix)}</p></a>)}</div>
+const Empty = ({ children }: { children: React.ReactNode }) => <div className="empty-state">{children}</div>
 
-export const Accueil = () => <>
-  <section className="page grid items-center gap-10 md:grid-cols-2">
-    <div><h1 className="text-5xl md:text-7xl">Cousue pour vous, portée avec grâce</h1>
-      <p className="my-6">Prêt-à-porter féminin et couture sur mesure au Bénin.</p>
-      <div className="flex flex-wrap gap-3"><a className="btn" href="#/boutique">Découvrir la collection</a><a className="btn2" href="#/sur-mesure">Couture sur mesure</a></div></div>
-    <Photo src={HERO} alt="mode féminine" /></section>
-  <section className="page"><h2 className="mb-6 text-3xl">Nouveautés</h2><Grille items={PRODUITS.slice(0, 3)} /></section>
-  <section className="page"><h2 className="mb-6 text-3xl">Créations populaires</h2><Grille items={PRODUITS.slice(3)} /></section>
-  <section className="bg-bordeaux text-creme"><div className="page text-center"><h2 className="text-3xl">Votre idée, à vos mesures</h2>
-    <p className="my-5">Cérémonie, pagne ou quotidien : décrivez-nous votre projet.</p>
-    <a href="#/sur-mesure" className="underline">Demander une création</a></div></section>
-</>
-
-export function Boutique() {
-  const [q, setQ] = useState(''), [cat, setCat] = useState('Tout')
-  const liste = PRODUITS.filter(p => (cat === 'Tout' || p.cat === cat) && p.nom.toLowerCase().includes(q.trim().toLowerCase()))
-  return <div className="page"><h1 className="text-4xl">La boutique</h1>
-    <input className="champ my-4" placeholder="Rechercher un vêtement" value={q} onChange={e => setQ(e.target.value)} />
-    <div className="mb-8 flex flex-wrap gap-2">{['Tout', 'Robes', 'Ensembles', 'Jupes', 'Hauts'].map(c =>
-      <button key={c} onClick={() => setCat(c)} className={c === cat ? 'btn' : 'btn2'}>{c}</button>)}</div>
-    {liste.length ? <Grille items={liste} /> : <p>Aucun article trouvé. Essayez « Tout » ou un autre nom.</p>}</div>
+export function Accueil({ produits, loading }: { produits: Produit[]; loading: boolean }) {
+  const heroImage = produits.find(p => p.images[0])?.images[0]
+  return <>
+    <section className="hero"><div className="hero-copy"><span className="eyebrow">L'atelier · Bénin</span><h1>Le style n'est pas un hasard. <em>C'est une signature.</em></h1><p>Des pièces choisies avec intention, des coupes qui vous ressemblent et des créations pensées pour accompagner votre histoire.</p><a className="button" href="#/boutique">Explorer la boutique ↗</a><a className="button outline" href="#/sur-mesure">Créer ma pièce</a></div><div className="hero-image">{heroImage ? <img src={heroImage} alt="Sélection Peace Creation"/> : <div className="hero-placeholder">La mode, à votre image.</div>}</div></section>
+    <section className="page"><div className="section-heading"><div><span className="eyebrow">Sélection de l'atelier</span><h2>Les pièces du moment</h2></div><a href="#/boutique">Tout découvrir ↗</a></div>{loading ? <Empty>Chargement des créations…</Empty> : produits.length ? <Grille items={produits.slice(0,3)}/> : <Empty>Les nouvelles pièces seront publiées ici par l'atelier.</Empty>}</section>
+    <section className="story-band"><span className="eyebrow" style={{color:'#eadde0'}}>Une création qui vous ressemble</span><h2>Une idée devient une pièce. Une pièce devient la vôtre.</h2><p>Pour une cérémonie, une occasion particulière ou simplement pour vous : imaginons ensemble votre prochaine tenue.</p><a className="button" style={{background:'#f8f5f0',color:'#6e1f33'}} href="#/sur-mesure">Parler de mon projet ↗</a></section>
+    <section className="page"><div className="section-heading"><div><span className="eyebrow">L'univers Peace Creation</span><h2>Plus qu'une boutique.</h2></div></div><div className="product-grid"><a className="product-card" href="#/boutique"><div className="photo-empty" style={{aspectRatio:'3/4'}}>Prêt-à-porter</div><h3>Les pièces à porter</h3><p>Découvrir la sélection ↗</p></a><a className="product-card" href="#/sur-mesure"><div className="photo-empty" style={{aspectRatio:'3/4'}}>Sur mesure</div><h3>La création personnalisée</h3><p>Imaginer votre tenue ↗</p></a><a className="product-card" href="#/a-propos"><div className="photo-empty" style={{aspectRatio:'3/4'}}>L'atelier</div><h3>La maison Peace</h3><p>Rencontrer l'univers ↗</p></a></div></section>
+  </>
 }
 
-export function Detail({ id, panier }: { id: string; panier: Panier }) {
-  const p = PRODUITS.find(x => x.id === id)
-  const [taille, setTaille] = useState(''), [qte, setQte] = useState(1), [img, setImg] = useState(0), [msg, setMsg] = useState('')
-  if (!p) return <div className="page"><a className="underline" href="#/boutique">Produit introuvable, retour à la boutique</a></div>
-  return <div className="page grid gap-10 md:grid-cols-2">
-    <div><Photo src={p.images[img]} alt={p.nom} />
-      <div className="mt-3 flex gap-2">{p.images.map((s, i) => <button key={s} onClick={() => setImg(i)}><img src={s} alt={`Vue ${i + 1}`} className="h-20 w-16 object-cover" /></button>)}</div></div>
-    <div className="space-y-6"><h1 className="text-4xl">{p.nom}</h1><p className="text-2xl text-bordeaux">{fcfa(p.prix)}</p>
-      <p>Modèle de démonstration, à remplacer par la description réelle.</p>
-      <div className="flex gap-2">{['S', 'M', 'L', 'XL'].map(t => <button key={t} onClick={() => setTaille(t)} className={t === taille ? 'btn' : 'btn2'}>{t}</button>)}</div>
-      <div><Quantite v={qte} set={setQte} /></div>
-      <button className="btn" onClick={() => { if (!taille) return setMsg('Choisissez une taille.'); panier.ajouter({ id, taille, qte }); setMsg('Ajouté au panier.') }}>Ajouter au panier</button>
-      <p role="status">{msg}</p></div></div>
+export function Boutique({ produits, loading }: { produits: Produit[]; loading: boolean }) {
+  const [q,setQ] = useState(''), [cat,setCat] = useState('Tout')
+  const cats = ['Tout', ...Array.from(new Set(produits.map(p => p.cat).filter(Boolean)))]
+  const liste = produits.filter(p => (cat === 'Tout' || p.cat === cat) && p.nom.toLowerCase().includes(q.trim().toLowerCase()))
+  return <div className="page"><span className="eyebrow">Les créations Peace</span><h1 className="page-title">La boutique.</h1><p style={{maxWidth:500,lineHeight:1.8,color:'#756b64',fontSize:13}}>Découvrez les pièces actuellement publiées par l'atelier.</p><input className="search-field" placeholder="Rechercher une pièce…" value={q} onChange={e=>setQ(e.target.value)}/><div className="filter-row">{cats.map(c=><button key={c} className={c===cat?'active':''} onClick={()=>setCat(c)}>{c}</button>)}</div>{loading ? <Empty>Chargement du catalogue…</Empty> : liste.length ? <Grille items={liste}/> : <Empty>{produits.length ? 'Aucun article ne correspond à votre recherche.' : 'Aucun produit publié pour le moment. Revenez bientôt découvrir les créations de l’atelier.'}</Empty>}</div>
 }
 
-export function PagePanier({ panier }: { panier: Panier }) {
-  const items = panier.lignes.flatMap(l => { const p = PRODUITS.find(x => x.id === l.id); return p ? [{ l, p }] : [] })
-  const total = items.reduce((s, { l, p }) => s + l.qte * p.prix, 0)
-  const texte = `Bonjour, je souhaite commander :\n${items.map(({ l, p }) => `- ${l.qte} x ${p.nom} (taille ${l.taille})`).join('\n')}\nTotal : ${fcfa(total)}`
-  return <div className="page"><h1 className="mb-8 text-4xl">Votre panier</h1>
-    {!items.length ? <><p className="mb-6">Votre panier est vide.</p><a className="btn" href="#/boutique">Découvrir la collection</a></> : <>
-      {items.map(({ l, p }) => <div key={l.id + l.taille} className="flex flex-wrap items-center gap-4 border-b border-beige py-4">
-        <div className="flex-1"><h3>{p.nom}</h3><p className="text-sm">Taille {l.taille}, {fcfa(p.prix)}</p></div>
-        <Quantite v={l.qte} set={n => panier.changer(l, n)} />
-        <button aria-label="Supprimer" onClick={() => panier.retirer(l)}><Trash2 size={18} /></button></div>)}
-      <p className="my-6 text-right text-2xl">Total : {fcfa(total)}</p>
-      <a className="btn w-full" href={wa(texte)} target="_blank" rel="noreferrer">Commander sur WhatsApp</a></>}</div>
+export function Detail({ produit:p, loading, panier }: { produit?: Produit; loading: boolean; panier: Panier }) {
+  const [taille,setTaille] = useState(''), [qte,setQte] = useState(1), [msg,setMsg] = useState('')
+  if (!p) return <div className="page">{loading ? 'Chargement de la pièce…' : <><h1 className="page-title">Pièce introuvable.</h1><a className="button" href="#/boutique">Retour à la boutique</a></>}</div>
+  const sizes = ['XS','S','M','L','XL','XXL','Sur mesure']
+  return <div className="page detail-layout"><div className="detail-image"><Photo src={p.images[0]} alt={p.nom}/></div><div className="detail-copy"><span className="eyebrow">{p.cat}</span><h1>{p.nom}</h1><p className="price">{fcfa(p.prix)}</p><p style={{lineHeight:1.9,color:'#756b64',fontSize:13}}>{p.description || 'Une pièce sélectionnée par Peace Creation.'}</p><p className="eyebrow">Choisir une taille</p><div className="size-row">{sizes.map(s=><button key={s} className={s===taille?'active':''} onClick={()=>setTaille(s)}>{s}</button>)}</div><div className="qty"><button onClick={()=>setQte(v=>Math.max(1,v-1))}>−</button><span>{qte}</span><button onClick={()=>setQte(v=>Math.min(Math.max(1,p.stock),v+1))}>+</button></div><button className="button" disabled={p.stock<1} onClick={()=>{if(!taille){setMsg('Sélectionnez une taille pour continuer.');return}panier.ajouter({id:p.id,taille,qte});setMsg('Ajouté à votre panier.')}}>{p.stock>0?'Ajouter au panier':'Indisponible'}</button><p className="notice" role="status">{msg || (p.stock>0 ? `${p.stock} pièce(s) disponible(s)` : 'Cette pièce est momentanément indisponible.')}</p></div></div>
+}
+
+export function PagePanier({ panier, produits }: { panier: Panier; produits: Produit[] }) {
+  const items = panier.lignes.flatMap(l => { const p = produits.find(x => x.id === l.id); return p ? [{l,p}] : [] })
+  const total = items.reduce((s,{l,p})=>s+l.qte*p.prix,0)
+  return <div className="page"><span className="eyebrow">Votre sélection</span><h1 className="page-title">Le panier.</h1>{!items.length ? <><Empty>Votre panier est vide.</Empty><a className="button" href="#/boutique">Découvrir la boutique</a></> : <>{items.map(({l,p})=><div className="cart-row" key={l.id+l.taille}><div><strong>{p.nom}</strong><p style={{fontSize:11,color:'#756b64'}}>Taille {l.taille} · {fcfa(p.prix)}</p></div><div className="qty"><button onClick={()=>panier.changer(l,l.qte-1)}>−</button>{l.qte}<button onClick={()=>panier.changer(l,l.qte+1)}>+</button></div><strong>{fcfa(l.qte*p.prix)}</strong><button aria-label="Supprimer" onClick={()=>panier.retirer(l)}><Trash2 size={17}/></button></div>)}<p className="cart-total">Total : {fcfa(total)}</p><a className="button" href="checkout.html">Continuer vers la livraison ↗</a></>}</div>
 }
 
 export function SurMesure() {
-  const [apercu, setApercu] = useState('')
-  const envoyer = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const d = new FormData(e.currentTarget)
-    const texte = ['nom', 'whatsapp', 'tenue', 'projet', 'mensurations'].map(k => `${k} : ${d.get(k) || '-'}`).join('\n')
-    window.open(wa('Demande sur mesure\n' + texte), '_blank')
-  }
-  return <div className="page grid gap-10 md:grid-cols-2">
-    <div><h1 className="text-4xl">Couture sur mesure</h1><p className="my-5">Partagez votre idée, nous en discutons sur WhatsApp.</p>
-      <div className="grid grid-cols-2 gap-3"><Photo alt="cérémonie" /><Photo alt="pagne" /></div></div>
-    <form onSubmit={envoyer} className="space-y-4">
-      <input required name="nom" className="champ" placeholder="Nom" />
-      <input required name="whatsapp" type="tel" className="champ" placeholder="Numéro WhatsApp" />
-      <input required name="tenue" className="champ" placeholder="Type de tenue" />
-      <textarea required name="projet" rows={4} className="champ" placeholder="Description du projet" />
-      <textarea name="mensurations" className="champ" placeholder="Mensurations (facultatif)" />
-      <label className="block">Image d’inspiration<input type="file" accept="image/*" className="mt-2 block w-full" onChange={e => { const f = e.target.files?.[0]; setApercu(f ? URL.createObjectURL(f) : '') }} /></label>
-      {apercu && <><img src={apercu} alt="Votre inspiration" className="h-40" /><p className="text-sm">Joignez cette image dans WhatsApp : elle n’est pas envoyée automatiquement.</p></>}
-      <button className="btn">Envoyer sur WhatsApp</button></form></div>
+  const [apercu,setApercu] = useState('')
+  const envoyer = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const d=new FormData(e.currentTarget); const texte=['nom','whatsapp','tenue','projet','mensurations'].map(k=>`${k} : ${d.get(k)||'-'}`).join('\n'); window.open(wa('Demande sur mesure\n'+texte),'_blank','noopener,noreferrer') }
+  return <div className="page detail-layout"><div><span className="eyebrow">L'atelier Peace</span><h1 className="page-title">Votre idée. Nos mains. Votre pièce.</h1><p style={{lineHeight:1.9,color:'#756b64',fontSize:13}}>Décrivez votre projet de couture. L'atelier vous recontactera pour échanger sur le modèle, le tissu et les détails.</p><div className="photo-empty" style={{aspectRatio:'4/5',marginTop:25}}>Création sur mesure</div></div><form onSubmit={envoyer} className="form-grid"><input className="field" required name="nom" placeholder="Nom et prénom"/><input className="field" required name="whatsapp" type="tel" placeholder="Numéro WhatsApp"/><input className="field" required name="tenue" placeholder="Type de tenue"/><textarea className="field" required name="projet" rows={4} placeholder="Décrivez votre projet"/><textarea className="field" name="mensurations" rows={3} placeholder="Mensurations (facultatif)"/><label style={{gridColumn:'1/-1',fontSize:11}}>Image d'inspiration<input type="file" accept="image/*" className="field" onChange={e=>{const f=e.target.files?.[0];setApercu(f?URL.createObjectURL(f):'')}}/></label>{apercu&&<img src={apercu} alt="Aperçu inspiration" style={{gridColumn:'1/-1',maxHeight:180,objectFit:'contain'}}/>}<button className="button" style={{gridColumn:'1/-1'}}>Envoyer ma demande ↗</button></form></div>
 }
 
-export const APropos = () => <div className="page space-y-6"><h1 className="text-4xl">À propos et contact</h1>
-  <p>Peace Creation est une boutique béninoise de mode féminine et de couture, attachée aux tenues élégantes et bien coupées.</p>
-  <a className="btn" href={wa('Bonjour Peace Creation')} target="_blank" rel="noreferrer">Nous écrire sur WhatsApp</a></div>
+export const APropos = () => <div className="page"><span className="eyebrow">La maison</span><h1 className="page-title">Peace Creation.</h1><p style={{maxWidth:620,lineHeight:2,color:'#756b64'}}>Une maison de mode féminine au Bénin, dédiée aux pièces choisies avec soin et aux créations sur mesure. Pour toute question concernant une pièce ou votre commande, contactez directement l'atelier.</p><a className="button" href={wa('Bonjour Peace Creation, je souhaite avoir des informations.')} target="_blank" rel="noreferrer">Écrire à l'atelier ↗</a></div>
