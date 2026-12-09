@@ -4,7 +4,7 @@ const authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=s=>document.querySelector(s);
 const status=$('#account-status');
 const setStatus=(message,type='')=>{status.textContent=message;status.className='account-status'+(type?' '+type:'')};
-const normalizePhone=value=>{let p=value.replace(/[\\s().-]/g,'');if(!p)return null;if(/^01\\d{8}$/.test(p))p='+229'+p.slice(1);else if(/^\\d{8}$/.test(p))p='+229'+p;return p};
+const normalizePhone=value=>{let p=value.replace(/[\s().-]/g,'');if(!p)return null;if(/^01\d{8}$/.test(p))p='+229'+p.slice(1);else if(/^\d{8}$/.test(p))p='+229'+p;return p};
 const setBusy=(button,busy,label)=>{button.disabled=busy;if(busy){button.dataset.label=button.innerHTML;button.textContent=label}else if(button.dataset.label){button.innerHTML=button.dataset.label;delete button.dataset.label}};
 async function saveCustomerProfile(user,name,phone){if(!user?.id)throw new Error('Session client introuvable.');const {error}=await authClient.from('customer_profiles').upsert({user_id:user.id,full_name:name||user.user_metadata?.full_name||'',phone:phone||user.user_metadata?.phone||null,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error}
 function showMode(mode){const signup=mode==='signup';$('#login-form').hidden=signup;$('#signup-form').hidden=!signup;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));setStatus(signup?'Créez votre espace client Peace Creation.':'Connectez-vous à votre espace client.')}
