@@ -140,3 +140,17 @@ body.order-lock{overflow:hidden}
 .product-added{position:fixed;left:50%;bottom:22px;z-index:120;transform:translateX(-50%);max-width:calc(100% - 30px);padding:15px 20px;background:#43232e;color:#fffaf5;font-size:11px;box-shadow:0 12px 35px #21151b45}
 .product-added[hidden]{display:none}.product-added a{color:#f1d7ca;margin-left:10px;text-decoration:underline}
 #order-button:disabled{opacity:.55;cursor:not-allowed}
+
+/* V4 — harmonisation avec l'entête et l'identité du storefront principal. */
+.product-page{padding-top:30px}
+.product-page .breadcrumbs,.product-page .eyebrow,.product-page .detail-bottom{font-family:'DM Sans',sans-serif}
+.product-page .detail-info h1,.product-page .product-story h2{font-family:'Playfair Display',serif}
+.product-page .detail-price{font-family:'DM Sans',sans-serif;font-weight:600}
+.product-page .detail-order{min-height:52px;border:1px solid #653342;background:#653342;color:#fffaf5;font:600 10px 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;transition:background .2s,transform .2s}
+.product-page .detail-order:hover:not(:disabled){background:#43232e;transform:translateY(-2px)}
+.product-page .detail-order:disabled{background:#9d8587;border-color:#9d8587;color:#fff;opacity:.75}
+.product-page .detail-perks,.product-page .detail-perks>div{border-color:#e4d9cf}
+.product-page .product-story{background:linear-gradient(135deg,#f1e9e0,#e9ddd4);border:1px solid #e4d9cf}
+.product-added{border:1px solid #8a6b70;box-shadow:0 14px 40px rgba(40,25,29,.2)}
+footer .footer-brand{font-family:'Allura',cursive;font-size:36px;color:#653342;text-decoration:none}
+@media(max-width:760px){.product-page{padding-top:22px}}
